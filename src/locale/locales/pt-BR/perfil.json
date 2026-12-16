@@ -1,0 +1,176 @@
+{
+  "sair": "Sair da conta",
+  "diagnostico": "Diagnóstico técnico",
+  "onboarding": {
+    "passo": "Passo {{atual}} de {{total}}",
+    "pular": "Pular por enquanto",
+    "continuar": "Continuar",
+    "continuarEscolhidas": "Continuar · {{count}} escolhidas",
+    "continuarEscolhidas_one": "Continuar · {{count}} escolhida",
+    "continuarEscolhidas_other": "Continuar · {{count}} escolhidas",
+    "comecar": "Começar a estudar",
+    "voltar": "Voltar ao passo anterior",
+    "principal": "Principal",
+    "tipo": {
+      "titulo": "Me conta: você é estudante ou já é profissional?",
+      "texto": "Assim eu te mostro os cursos certos.",
+      "estudante": "Sou estudante",
+      "estudanteTexto": "Faço faculdade, técnico ou estou me preparando",
+      "profissional": "Sou profissional",
+      "profissionalTexto": "Já trabalho na minha área"
+    },
+    "areas": {
+      "titulo": "Quais áreas você curte?",
+      "texto": "Escolha quantas quiser. A primeira vira a sua principal."
+    },
+    "dados": {
+      "titulo": "Pra fechar: como te chamo?",
+      "texto": "Seu nome completo e o seu WhatsApp.",
+      "nome": "Nome completo",
+      "whatsapp": "WhatsApp",
+      "whatsappPlaceholder": "(11) 90000-0000",
+      "whatsappAjudaInicio": "Usamos o WhatsApp só pra avisar de turmas e prazos dos seus cursos. Saiba mais na ",
+      "whatsappAjudaLink": "Política de privacidade",
+      "whatsappAjudaFim": "."
+    }
+  },
+  "tela": {
+    "titulo": "Perfil",
+    "seuPlano": "SEU PLANO",
+    "upgradeTitulo": "Quer mais? Faça um upgrade",
+    "upgradeTexto": "Planos maiores trazem certificados incluídos.",
+    "tudoLiberado": "Tudo liberado",
+    "porPeriodo": {
+      "mensal": "{{preco}}/mês",
+      "trimestral": "{{preco}}/trimestre",
+      "semestral": "{{preco}}/semestre",
+      "anual": "{{preco}}/ano"
+    },
+    "creditos": "{{count}} certificados por período",
+    "creditos_one": "{{count}} certificado por período",
+    "creditos_other": "{{count}} certificados por período",
+    "ilimitado": "Certificados ilimitados",
+    "semCertificado": "Todos os cursos liberados, sem certificado incluído",
+    "incluiCongresso": "e congressos",
+    "planosErro": "Não deu para carregar os planos agora.",
+    "conta": "CONTA",
+    "minhasCompras": "Minhas compras",
+    "dadosPessoais": "Dados pessoais e conta",
+    "ajuda": "AJUDA",
+    "centralAjuda": "Central de ajuda",
+    "notificacoes": "Notificações",
+    "privacidade": "Política de privacidade"
+  },
+  "dados": {
+    "titulo": "Dados pessoais e conta",
+    "voltar": "Voltar",
+    "foto": {
+      "trocar": "Trocar a foto",
+      "galeria": "Escolher da galeria",
+      "camera": "Tirar uma foto",
+      "semPermissaoCamera": "Sem permissão para a câmera. Libere nos ajustes do aparelho e tente de novo.",
+      "grandeDemais": "Essa imagem passa de 8 MB. Tente uma menor.",
+      "salva": "Foto atualizada!"
+    },
+    "certificado": {
+      "titulo": "COMO SAI NO CERTIFICADO",
+      "nome": "Nome completo",
+      "nomeAjuda": "É assim que o seu nome aparece nos certificados.",
+      "cpf": "CPF",
+      "cpfPlaceholder": "000.000.000-00",
+      "cpfAjuda": "Pedimos o CPF uma vez, para o certificado. Depois de salvo, só a equipe muda.",
+      "cpfGuardado": "CPF {{cpf}}",
+      "salvar": "Salvar os dados do certificado",
+      "salvoComCpf": "Dados do certificado salvos! Se algum certificado estava esperando, ele é emitido em instantes.",
+      "salvo": "Nome atualizado!"
+    },
+    "perfil": {
+      "titulo": "SEU PERFIL",
+      "tipo": "Você é",
+      "estudante": "Estudante",
+      "profissional": "Profissional",
+      "areas": "Áreas de interesse",
+      "areasAjuda": "A primeira escolhida é a principal.",
+      "whatsapp": "WhatsApp",
+      "salvar": "Salvar o perfil",
+      "salvo": "Perfil atualizado!"
+    },
+    "email": "E-mail da conta",
+    "zonaPerigo": "EXCLUIR A CONTA",
+    "excluir": "Excluir minha conta"
+  },
+  "exclusao": {
+    "titulo": "Excluir a conta",
+    "prazo": "A sua conta fica desativada assim que você confirmar e é apagada definitivamente em {{dias}} dias. Até lá, é só entrar de novo no app e tocar em \"Recuperar conta\" para tudo voltar ao normal.",
+    "perde": "Enquanto a conta estiver desativada, você não usa o {{plano}}{{canal}}, que vale até {{data}}. Se recuperar a conta antes disso, ele continua valendo até a mesma data.",
+    "planoPadrao": "plano",
+    "apagamos": "No fim do prazo, apagamos",
+    "apagamosItens": [
+      "Seu perfil (nome, documento, áreas de interesse)",
+      "Seu progresso nas aulas",
+      "Sua foto de perfil",
+      "A conta de login"
+    ],
+    "fica": "Fica, sem ligação com você",
+    "ficaItens": [
+      "Registros de compras e notas fiscais (obrigação legal: ficam pelo e-mail da compra)",
+      "Certificados emitidos (continuam válidos e verificáveis pelo código; criar conta de novo com o mesmo e-mail os recupera)",
+      "Certificados da plataforma anterior (voltam a ficar disponíveis para o e-mail deles)",
+      "Mensagens de suporte (apagadas automaticamente em 12 meses)"
+    ],
+    "renovando": "Antes de excluir a conta, cancele a renovação da sua assinatura:",
+    "renovandoItem": "{{plano}}: cancele {{onde}}.",
+    "renovandoFim": "Depois de cancelar, volte aqui para pedir a exclusão.",
+    "ondeCancelar": {
+      "google_play": "no Google Play: abra a Play Store, toque na sua foto, depois em Pagamentos e assinaturas > Assinaturas, escolha o Foca e toque em Cancelar assinatura",
+      "apple": "na App Store: no iPhone, abra Ajustes, toque no seu nome, depois em Assinaturas, escolha o Foca e toque em Cancelar assinatura",
+      "hotmart": "na Hotmart: pelo e-mail que a Hotmart enviou na compra, ou entrando na sua conta em hotmart.com",
+      "outro": "no lugar onde você assinou"
+    },
+    "canal": {
+      "google_play": "Google Play",
+      "apple": "App Store",
+      "hotmart": "Hotmart",
+      "cortesia": "cortesia"
+    },
+    "assinaturaPadrao": "Assinatura",
+    "confirmeRotulo": "Para confirmar, escreva EXCLUIR",
+    "palavra": "EXCLUIR",
+    "aguarde": "Aguarde {{segundos}} s",
+    "confirmar": "Excluir minha conta",
+    "cancelar": "Agora não",
+    "pedidoTitulo": "Pedido registrado",
+    "pedidoTexto": "A sua conta será apagada em {{data}}. Até lá, entre de novo e toque em \"Recuperar conta\" se mudar de ideia.",
+    "pedidoSair": "Sair do app",
+    "erros": {
+      "jaAgendada": "A exclusão desta conta já está agendada.",
+      "assinaturaAtiva": "Há uma assinatura renovando: cancele a renovação antes de excluir a conta.",
+      "contaEquipe": "Conta da equipe não pode ser excluída pelo app. Fale com um administrador.",
+      "emAndamento": "A exclusão já está em andamento e a conta não pode mais ser recuperada.",
+      "naoAutenticado": "A sessão expirou. Entre de novo e tente outra vez.",
+      "generico": "Não deu certo agora. Tente de novo em instantes."
+    }
+  },
+  "desativada": {
+    "titulo": "Sua conta está desativada",
+    "pediuAluno": "Você pediu a exclusão da conta em {{data}}.",
+    "pediuEquipe": "A equipe do Foca agendou a exclusão da sua conta em {{data}}.",
+    "seraApagada": "Ela será apagada definitivamente em {{data}}, a partir das {{hora}} (horário de Brasília).",
+    "estavaMarcada": "A exclusão estava marcada para {{data}}, às {{hora}} (horário de Brasília).",
+    "appleRenovando": "A exclusão só termina depois que a assinatura da App Store for cancelada: no iPhone, abra Ajustes, toque no seu nome, depois em Assinaturas, escolha o Foca e toque em Cancelar assinatura.",
+    "mudouIdeia": "Mudou de ideia? Recupere a conta e tudo volta ao normal: cursos, progresso e certificados.",
+    "recuperar": "Recuperar conta",
+    "semVolta": "A exclusão já está em andamento e a conta não pode mais ser recuperada.",
+    "sair": "Sair da conta"
+  },
+  "erros": {
+    "tipo": "Escolha estudante ou profissional.",
+    "areas": "Escolha pelo menos uma área da lista.",
+    "nome": "Escreva o seu nome completo (nome e sobrenome).",
+    "telefone": "WhatsApp incompleto: use DDD + 9 dígitos, ex.: (85) 91234-5678.",
+    "cpf": "CPF inválido: confira os dígitos.",
+    "cpfEmUso": "Esse CPF já está em outra conta. Se for o seu, fale com a gente pela Central de Ajuda.",
+    "semPerfil": "Não deu para salvar na sua conta. Saia e entre de novo; se continuar, fale com a gente pela Central de Ajuda.",
+    "generico": "Não deu para salvar agora. Tente de novo; se continuar, fale com a gente pela Central de Ajuda."
+  }
+}

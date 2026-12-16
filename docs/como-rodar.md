@@ -65,9 +65,24 @@ carrega o JavaScript do Metro da sua máquina.
    pnpm start
    ```
 
-**Quando fazer um build novo (`pnpm android` de novo):** depois de instalar ou atualizar um pacote
-com código nativo, ou de mudar o `app.config.ts`. Mudança só em JavaScript ou TypeScript aparece
-sozinha no app.
+**Quando fazer um build novo:** depois de instalar ou atualizar um pacote com código nativo, ou de
+mudar o `app.config.ts` (plugins, fontes, permissões). Pare o Metro e gere a pasta `android/` de
+novo antes do build:
+
+```bash
+pnpm exec expo prebuild --clean --platform android
+pnpm android
+```
+
+Se o celular só alcança o Metro pelo cabo (ver "O celular não carrega o app", abaixo), troque o
+`pnpm android` por `pnpm android --no-bundler`. Assim ele só compila e instala o app, sem subir
+o Metro. Depois siga como de costume: `pnpm start --localhost`, `adb reverse tcp:8081 tcp:8081` e
+abra o "Foca (Dev)".
+
+O porquê: o `pnpm android` só gera a pasta `android/` quando ela não existe. Se ela já existe, o
+build usa a configuração antiga, sem os plugins e as permissões novas. O app então quebra ao abrir
+com `Cannot find native module '…'`. A pasta é gerada e fica fora do git, então apagar e gerar de
+novo não perde nada. Mudança só em JavaScript ou TypeScript aparece sozinha no app.
 
 **Expo Go:** não foi testado com este projeto. Use o build de desenvolvimento.
 

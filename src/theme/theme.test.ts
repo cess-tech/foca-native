@@ -27,6 +27,23 @@ describe('tema', () => {
     });
   });
 
+  it('segue o novo design: títulos e botões escuros no marinho escuro, Apple no preto', () => {
+    expect(lightTheme.colors).toMatchObject({
+      textStrong: palette.marinhoEscuro,
+      primaryStrong: palette.marinhoEscuro,
+      onCta: palette.marinhoEscuro,
+      contrast: palette.black,
+      highlight: palette.magenta,
+    });
+  });
+
+  it('usa a Uncage só no display e a Mozilla Text no resto', () => {
+    expect(lightTheme.text.display.fontFamily).toBe('UNCAGE');
+    for (const variante of ['title', 'heading', 'subtitle', 'body', 'label', 'caption'] as const) {
+      expect(lightTheme.text[variante].fontFamily).toBe('Mozilla Text');
+    }
+  });
+
   it('usa só valores da paleta nas cores do tema', () => {
     const daPaleta: string[] = Object.values(palette);
     for (const cor of Object.values(lightTheme.colors)) {

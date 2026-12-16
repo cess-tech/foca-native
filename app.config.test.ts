@@ -99,7 +99,33 @@ describe('createAppConfig', () => {
       expect(fs.existsSync(file as string)).toBe(true);
     }
   });
+
+  it('embute as fontes da marca com o mesmo nome de família no Android e no iOS', () => {
+    const plugin = createAppConfig('production').plugins?.find(
+      (entry) => Array.isArray(entry) && entry[0] === 'expo-font',
+    );
+    expect(Array.isArray(plugin)).toBe(true);
+    const opcoes = (plugin as [string, FontOptions])[1];
+
+    const familias = opcoes.android.fonts.map((fonte) => fonte.fontFamily);
+    // Os nomes que o iOS lê de dentro dos arquivos; src/theme/tokens.ts usa estes mesmos.
+    expect(familias).toEqual(['UNCAGE', 'Mozilla Text']);
+
+    const doAndroid = opcoes.android.fonts.flatMap((fonte) =>
+      fonte.fontDefinitions.map((definicao) => definicao.path),
+    );
+    expect([...opcoes.ios.fonts].sort()).toEqual([...doAndroid].sort());
+    for (const arquivo of opcoes.ios.fonts) {
+      expect(arquivo).toMatch(/^\.\/assets\/fonts\/[a-z-]+\.ttf$/);
+      expect(fs.existsSync(arquivo)).toBe(true);
+    }
+  });
 });
+
+type FontOptions = {
+  ios: { fonts: string[] };
+  android: { fonts: { fontFamily: string; fontDefinitions: { path: string }[] }[] };
+};
 
 describe('configuração lida pelo Expo (export default)', () => {
   const original = process.env.APP_VARIANT;

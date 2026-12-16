@@ -5,5 +5,20 @@
     "title": "Página não encontrada",
     "message": "Este endereço não existe no app.",
     "goHome": "Voltar para o início"
+  },
+  "close": "Fechar",
+  "countdown": {
+    "days": "dias",
+    "hours": "horas",
+    "minutes": "min",
+    "accessibility": "Faltam {{days}} dias, {{hours}} horas e {{minutes}} minutos"
+  },
+  "comingSoon": "Esta tela chega nas próximas etapas da Fase 01.",
+  "tabs": {
+    "inicio": "Início",
+    "cursos": "Cursos",
+    "certificados": "Certificados",
+    "notificacoes": "Notificações",
+    "perfil": "Perfil"
   }
 }

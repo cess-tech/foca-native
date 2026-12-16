@@ -133,6 +133,12 @@ app ──► screens ──► features ──► components ──► theme ·
 - **`supabase/` inativa** até a fase de mudança combinada com o Kadu. A variável do `gen:types` se
   chama `SUPABASE_PROJECT_REF`: com o nome `SUPABASE_PROJECT_ID`, o Supabase CLI trata a pasta
   como ligada ao projeto, como depois de um `supabase link`.
+- **Porta que falta no servidor:** a parte da tela que depende dela fica oculta e entra em
+  `docs/pendencias-servidor.md` (vira PR no foca-app). O app não copia regra do servidor, nem
+  "por enquanto".
+- **Pacote novo pela pessoa, no terminal:** o pnpm 12 pergunta antes de instalar as skills que
+  vêm em alguns pacotes, e sem terminal (como no Claude Code) a pergunta fica esperando para
+  sempre. O Claude passa o comando (`pnpm expo install …` ou `pnpm add …`) e a pessoa roda.
 - **Windows:** pare o Metro antes de instalar pacote. Com ele rodando, o pnpm falha com "Acesso
   negado" ou "concurrent package import did not settle".
 - **Memória:** regra que vale para sempre entra aqui; o registro da rodada, em `docs/memoria/`.

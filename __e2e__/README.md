@@ -4,9 +4,9 @@ Cada `.yaml` daqui é um fluxo do [Maestro](https://docs.maestro.dev): ele abre 
 num emulador ou celular Android e toca na tela como uma pessoa, achando os elementos pelo `testID`
 (no Maestro, `id`).
 
-| Fluxo              | O que confere                                                         |
-| ------------------ | --------------------------------------------------------------------- |
-| `diagnostico.yaml` | Abre o "Foca (Dev)" e espera o título do diagnóstico e a conexão "Ok" |
+| Fluxo              | O que confere                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `diagnostico.yaml` | Abre o "Foca (Dev)", espera a entrada ou o Início, abre o diagnóstico pelo link `foca-dev://dev/diagnostico` e espera a conexão "Ok" |
 
 Os fluxos rodam na máquina de quem tem emulador ou celular. Ainda não rodam no GitHub.
 

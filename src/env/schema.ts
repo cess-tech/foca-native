@@ -63,3 +63,15 @@ export function parseVariant(value: unknown): AppVariant {
       `app.config.ts e precisa ser uma destas: ${APP_VARIANTS.join(', ')}.`,
   );
 }
+
+// O esquema de link do app (foca, foca-dev, foca-preview), vindo do app.config.ts. Os links dos
+// e-mails de login (nova senha, confirmação) voltam por ele.
+export function parseScheme(value: unknown): string {
+  const esquema = Array.isArray(value) ? value[0] : value;
+  if (typeof esquema === 'string' && esquema.length > 0) {
+    return esquema;
+  }
+  throw new EnvError(
+    `Esquema de link do app inválido: ${JSON.stringify(value)}. Ele vem do scheme do app.config.ts.`,
+  );
+}

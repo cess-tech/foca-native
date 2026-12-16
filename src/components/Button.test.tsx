@@ -39,4 +39,31 @@ describe('Button', () => {
     );
     expect(screen.getByRole('button', { name: 'Confirmar' })).toBeOnTheScreen();
   });
+
+  it.each(['primary', 'secondary', 'cta', 'contrast', 'soft', 'ghost', 'link'] as const)(
+    'variante %s: mostra o texto e o ícone e aceita toque',
+    async (variant) => {
+      const onPress = jest.fn();
+      await renderWithProviders(
+        <Button
+          label="Continuar com Google"
+          icon="logo-google"
+          trailingIcon="chevron-forward"
+          variant={variant}
+          onPress={onPress}
+          testID="google"
+        />,
+      );
+
+      await fireEvent.press(screen.getByRole('button', { name: 'Continuar com Google' }));
+      expect(onPress).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('pequeno, continua com a área de toque mínima pelo hitSlop', async () => {
+    await renderWithProviders(
+      <Button label="Baixar" size="sm" onPress={jest.fn()} testID="baixar" />,
+    );
+    expect(screen.getByTestId('baixar').props.hitSlop).toBeGreaterThan(0);
+  });
 });

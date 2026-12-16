@@ -3,9 +3,8 @@
 //
 // Só preferências e marcações locais. Dado que vem do servidor fica no cache do React Query, e a
 // sessão de login é cuidada pelo cliente do Supabase (docs/estrutura.md, seção 5).
-//
-// Ainda não há nenhuma chave. A primeira entra assim:
-//   export type StorageSchema = {
-//     onboardingVisto: boolean;
-//   };
-export type StorageSchema = Record<never, never>;
+export type StorageSchema = {
+  // A pessoa tocou em "Só quero dar uma olhada" e navega sem conta (features/auth). O app lembra
+  // a escolha ao reabrir, até ela entrar ou criar a conta.
+  visitante: boolean;
+};

@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -12,7 +13,8 @@ import { radius, spacing, useTheme } from '@/theme';
 // Tela técnica provisória (a rota /): mostra como o app foi montado e se ele alcança o Supabase.
 // Sai quando a primeira tela de produto assumir a rota / (docs/estrutura.md, seção 11).
 export function DiagnosticoScreen() {
-  const { t, i18n } = useTranslation(['diagnostico', 'errors']);
+  const { t, i18n } = useTranslation(['diagnostico', 'errors', 'dev']);
+  const router = useRouter();
   const theme = useTheme();
   const health = useSupabaseHealthQuery();
 
@@ -84,6 +86,16 @@ export function DiagnosticoScreen() {
         variant="secondary"
         testID="diagnostico-testar-de-novo"
       />
+
+      {/* Só em development: a tela de peças (/dev/pecas) não existe nas outras variantes. */}
+      {APP_VARIANT === 'development' ? (
+        <Button
+          label={t('dev:pecas.abrir')}
+          onPress={() => router.push('/dev/pecas')}
+          variant="ghost"
+          testID="diagnostico-pecas"
+        />
+      ) : null}
     </Screen>
   );
 }

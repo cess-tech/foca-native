@@ -1,0 +1,50 @@
+// A porta da frente da feature: só o que as telas e as rotas usam. De fora, importe
+// @/features/perfil.
+export type {
+  AssinaturaAfetada,
+  AtualizacaoDoPerfil,
+  Categoria,
+  DadosDoPerfil,
+  MinhaExclusao,
+  Perfil,
+  PlanoOferta,
+} from './api';
+export type { OrigemFoto, ResultadoFoto } from './avatar';
+export {
+  exclusaoKeys,
+  perfilKeys,
+  useAdiarOnboardingMutation,
+  useAreasDoUsuarioQuery,
+  useAtualizarPerfilMutation,
+  useAvatarUrlQuery,
+  useCategoriasQuery,
+  useCompletarPerfilMutation,
+  useMinhaExclusaoQuery,
+  usePerfilQuery,
+  usePlanosOfertaQuery,
+  useRecuperarContaMutation,
+  useRegistrarOnboardingVistoMutation,
+  useSalvarDadosCertificadoMutation,
+  useSolicitarExclusaoMutation,
+  useTrocarFotoMutation,
+} from './queries';
+export {
+  exclusaoErrorKey,
+  type ExclusaoErrorKey,
+  formatDateBR,
+  formatHourBR,
+  HELP_CENTER_URL,
+  isFullName,
+  isPerfilTipo,
+  isValidCpf,
+  maskCpf,
+  maskStoredCpf,
+  onlyDigits,
+  orderAreas,
+  PERFIL_TIPOS,
+  type PerfilTipo,
+  perfilErrorKey,
+  type PerfilErrorKey,
+  phoneDigitsFromStored,
+  toggleArea,
+} from './utils';

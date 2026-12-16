@@ -47,6 +47,7 @@ foca-native/
 ├── docs/
 │   ├── estrutura.md       Este documento
 │   ├── como-rodar.md      Preparar o PC/Mac, configurar o .env.local e abrir o app
+│   ├── pendencias-servidor.md  O que as telas esperam do servidor e ainda não existe (PR no foca-app)
 │   ├── memoria/           Histórico das rodadas: um .md por rodada + o índice (README.md)
 │   └── prompts/           Prompts das fases para o Claude Code, um .md por fase
 ├── jest/                  Configuração dos testes e utilitários (render com providers)
@@ -157,7 +158,7 @@ O social-app do Bluesky é um app grande em React Native e Expo, de código aber
 
 - **O que é:** testes ponta a ponta com o Maestro. São arquivos `.yaml` que abrem o app de verdade num emulador e tocam na tela como uma pessoa, achando os elementos pelo `testID`.
 - **Quando roda:** na máquina de quem tem emulador ou celular Android. Ainda não roda no GitHub.
-- **Hoje:** `diagnostico.yaml`, que abre o "Foca (Dev)" e confere o diagnóstico. Como instalar o Maestro e rodar: `__e2e__/README.md`.
+- **Hoje:** `diagnostico.yaml`, que abre o "Foca (Dev)", vai ao diagnóstico pelo link `foca-dev://dev/diagnostico` e confere a conexão. Como instalar o Maestro e rodar: `__e2e__/README.md`.
 
 ### `jest/`
 
@@ -236,8 +237,14 @@ As travas automáticas. Ver a seção 9.8.
   export { PerfilScreen as default } from '@/screens/Perfil';
   ```
 
-- **Hoje:** `_layout.tsx` (providers, pilha, ErrorBoundary e splash), `index.tsx` (a tela técnica de diagnóstico) e `+not-found.tsx`. A pilha está sem cabeçalho por enquanto: as duas telas são técnicas e trazem o próprio título. O cabeçalho de cada grupo se decide com as telas de produto.
-- **Quando o login for migrado:** grupos `(auth)` para as telas públicas e `(app)` para a área logada, protegidos com `Stack.Protected`, recurso do Expo Router. Essa proteção é só de navegação; quem protege o dado é o RLS no banco.
+- **Hoje** (Fase 01, Etapas 2 a 4):
+  - `_layout.tsx`: providers, `SessionProvider`, splash (espera a sessão guardada), ErrorBoundary e as rotas protegidas;
+  - `(auth)/`: entrada, criar-conta e esqueci-senha;
+  - `(app)/_layout.tsx`: pelo servidor, mostra a conta desativada (exclusão agendada), o `onboarding` (perfil incompleto) ou as abas, com `dados-conta`, `excluir-conta` e `catalogo-focaflix` por cima delas, o paywall `focaflix` (`transparentModal`) e os sheets `congresso/[id]` e `curso-sem-turma/[id]` (`formSheet` com `fitToContents`);
+  - `(app)/(tabs)/`: as cinco abas (Início, Cursos, Certificados, Notificações e Perfil), com a barra do design feita com as abas personalizáveis do Expo Router (`expo-router/ui`);
+  - `nova-senha.tsx` (link do e-mail), `+native-intent.tsx` (manda os links de login para `/`), `dev/` (diagnóstico e peças, só em development) e `+not-found.tsx`.
+  - As pilhas estão sem cabeçalho: as telas do design trazem o próprio topo.
+- **Rotas protegidas** (`Stack.Protected`, no `_layout.tsx` da raiz): `(auth)` sem conta; `(app)` com conta ou no modo visitante; `nova-senha` só depois do link de nova senha; `dev` fora durante a recuperação. Dentro do `(app)`, a mesma ideia com o perfil e a exclusão (`src/app/(app)/_layout.tsx`). Essa proteção é só de navegação; quem protege o dado é o RLS no banco.
 
 ### `src/screens/`: telas
 
@@ -245,7 +252,7 @@ As travas automáticas. Ver a seção 9.8.
 - **Estrutura:** uma pasta por tela, com `index.tsx` exportando `XxxScreen`. Peças que só aquela tela usa ficam em `screens/Xxx/components/`.
 - **O que não entra:** chamada direta ao Supabase (a tela usa os hooks da feature), regra de negócio e texto solto (a tela usa `t()`).
 - **Nomes:** PascalCase em português: `screens/Perfil/`, `screens/MeusConteudos/`.
-- **Hoje:** `Diagnostico/` (tela técnica provisória) e `NaoEncontrado/`.
+- **Hoje:** `Entrada/` (com `components/Cabecalho.tsx`), `CriarConta/`, `EsqueciSenha/` e `NovaSenha/`; `Onboarding/`, `Perfil/` (com `components/CartaoPlanos.tsx`), `DadosConta/` (com os formulários do certificado e do perfil), `ExcluirConta/` e `ContaDesativada/`; as abas `Inicio/` (com o cabeçalho, a busca e o fim "Tem muito mais") e `Cursos/`, o `CatalogoFocaflix/`, o `PaywallFocaflix/` e os sheets `CongressoSheet/` e `CursoSemTurmaSheet/`; `Certificados/` e `Notificacoes/`, provisórias até as próximas etapas; e as técnicas `Diagnostico/`, `Pecas/` e `NaoEncontrado/`.
 
 ### `src/features/`: assuntos do Foca
 
@@ -271,7 +278,7 @@ As travas automáticas. Ver a seção 9.8.
   - Feature não importa tela nem rota.
   - Só as features importam o cliente do Supabase (`@/lib/supabase`). O lint barra nos outros lugares.
   - Regra de negócio (preço, acesso, janela da turma, quem pode o quê) não mora aqui, e sim no servidor. A feature busca e exibe.
-- **Hoje:** `diagnostico/`, a feature técnica por trás da tela provisória, que confere a conexão com o Supabase. Ela também serve de exemplo vivo da anatomia.
+- **Hoje:** `auth/` (login por e-mail, sessão, modo visitante e links dos e-mails), `perfil/` (perfil, onboarding, foto, ofertas de plano e exclusão de conta), `catalogo/` (catálogo do aluno, Top 10, Minhas compras, apostilas, documentos e as ofertas do FocaFlix) e `diagnostico/`, a feature técnica que confere a conexão com o Supabase.
 
 ### `src/components/`: peças genéricas
 
@@ -283,12 +290,21 @@ As travas automáticas. Ver a seção 9.8.
   - Todo elemento tocável tem `accessibilityLabel` e `testID`.
   - Um arquivo quando cabe num arquivo (`Button.tsx` + `Button.test.tsx`). Vira pasta (`Button/index.tsx`, `Button/index.ios.tsx`) só quando crescer ou tiver versão por plataforma.
   - Antes de criar uma peça, procure se já existe.
-- **Hoje:** `Text`, `Button`, `Screen`, `Loading` e `ErrorView`, só as que a tela técnica e o ErrorBoundary usam. As outras (campo de texto, cartão, modal) entram com a primeira tela que precisar delas.
+- **Hoje** (Fase 01, Etapas 1 a 4): as peças do novo design.
+  - Base: `Text` (display, title, heading, subtitle, body, label e caption), `Button` (primary, secondary, cta, contrast, soft e ghost; tamanhos md e sm; ícones), `Icon` (Ionicons, do `@expo/vector-icons`), `Screen`, `Loading` e `ErrorView`.
+  - Campos e escolhas: `TextField` (com `trailing`), `SearchField`, `Chip`, `Badge`, `SegmentedTabs`, `OptionCard`, `ActionCard` (as opções dos sheets de compra) e `IconButton`.
+  - Navegação: `TabBarButton` (botão da barra de abas) e `ComingSoon` (aba provisória).
+  - Conteúdo: `Card`, `PosterCard`, `HorizontalList`, `SectionHeader`, `ListItem`, `Avatar`, `ProgressBar`/`SegmentedProgress`, `Countdown` e `Mascot`.
+  - Modais: `Sheet` e `Dialog` desenham só a moldura; quem apresenta é a rota (`presentation: 'formSheet'` ou `'transparentModal'` do Expo Router), sem lib de bottom sheet. O `Sheet` é uma `View` (a folha usa `sheetAllowedDetents: 'fitToContents'` e mede o conteúdo), e o `Dialog` tem o tom `brand` (o paywall marinho).
+  - Para conferir no aparelho: a rota `/dev/pecas`, que só existe na variante `development` (`Stack.Protected` em `src/app/dev/_layout.tsx`).
 
 ### `src/theme/`: visual
 
-- `tokens.ts`: os valores brutos. Paleta oficial do CESS, com os mesmos nomes do foca-app (`_referencia/cores.css`, decisão do Miguel de 11/12/2026): Gelo `#edfffc`, Marinho `#2f346a`, Amarelo `#fac66d`, Verde-mar `#25798f`, Magenta `#b13e6f`, Vermelho `#b12c47` e Laranja `#ec8e5d`. Também branco e cinzas, espaçamentos (`xs` a `2xl`), raios, tamanhos de fonte e sombras.
-- `themes.ts`: o tema claro, que dá nome de uso aos valores: `background` (branco), `text`, `primary` (Marinho), `cta` (Amarelo, dos botões de compra), `danger` (Vermelho), `warning` (Laranja), `success` (Verde-mar) etc. Também o modelo do tema escuro (ver as regras abaixo).
+- `tokens.ts`: os valores brutos.
+  - Paleta oficial do CESS, com os mesmos nomes do foca-app (`_referencia/cores.css`, decisão do Miguel de 11/12/2026): Gelo `#edfffc`, Marinho `#2f346a`, Amarelo `#fac66d`, Verde-mar `#25798f`, Magenta `#b13e6f`, Vermelho `#b12c47` e Laranja `#ec8e5d`.
+  - Os tons do novo design (Fase 01), tirados das telas: o marinho escuro dos títulos e botões, a lavanda e a névoa dos cartões e chips, a menta e os verdes dos selos, o creme, o rosa e o vinho dos destaques, o lilás dos documentos e o véu dos modais.
+  - Também branco, preto e cinzas, espaçamentos (`xs` a `3xl`), raios (até `2xl` e `full`), fontes, tamanhos de fonte e sombras.
+- `themes.ts`: o tema claro, que dá nome de uso aos valores: `background` (branco), `text`, `textStrong` (marinho escuro), `primary` (Marinho), `primaryStrong` (os botões escuros), `cta` (Amarelo, dos botões de compra), `surface*` (os fundos dos cartões e faixas), `danger` (Vermelho), `warning` (Laranja), `success` (Verde-mar) etc. Também o modelo do tema escuro (ver as regras abaixo).
 - `index.ts`: `useTheme()` e o tema de navegação que o Expo Router usa nas barras.
 - **Regras:**
   - Nenhuma cor, espaçamento ou tamanho de fonte solto em componente: sempre token.
@@ -300,8 +316,8 @@ As travas automáticas. Ver a seção 9.8.
     2. o `useTheme()` escolhe o tema pelo `useColorScheme()` do React Native;
     3. o tema de navegação ganha a versão escura, a partir do `DarkTheme` do Expo Router, e a `StatusBar` acompanha o tema;
     4. o `userInterfaceStyle` do `app.config.ts` passa de `light` para `automatic`. No Android, isso depende do `expo-system-ui`, que já está instalado. É configuração nativa: pede build novo.
-  - As fontes da marca (Uncage nos títulos e Mozilla Text no texto) entram quando os arquivos estiverem em `assets/fonts/`. Até lá, fonte do sistema.
-  - Os valores iniciais saem da paleta do CESS. Quando as telas da v2 (foca-mobile) forem portadas, os tokens são conferidos com elas.
+  - **Fontes da marca** (Fase 01): Uncage (família `UNCAGE`) só nas chamadas em caixa alta (variante `display`) e Mozilla Text no resto, embutidas pelo plugin `expo-font` com o mesmo nome no Android e no iOS. Ver `assets/fonts/README.md`.
+  - Os tokens foram conferidos com as telas do novo design (PDF "Foca — Telas principais") na Fase 01.
 
 ### `src/locale/`: idiomas e textos
 
@@ -329,7 +345,7 @@ As travas automáticas. Ver a seção 9.8.
 ### `src/env/`: ambiente
 
 - Lê `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e valida com zod ao abrir o app. Se faltar uma variável, o erro diz qual é e onde configurar. A validação fica em `schema.ts`, em funções puras que os testes conferem, e o `index.ts` só as chama.
-- Expõe também a variante (`development`, `preview` ou `production`), a versão e o build do app, e a plataforma.
+- Expõe também a variante (`development`, `preview` ou `production`), a versão e o build do app, e a plataforma. A loja do aparelho vem com os nomes do servidor: `STORE_PLATFORM` (`google_play` ou `apple`, para os planos e as ofertas) e `STORE_CHANNEL` (`play` ou `apple`, para a referência dos eventos).
 - **Regras:**
   - `process.env` só é lido aqui; o resto do app importa de `@/env`.
   - Tudo que começa com `EXPO_PUBLIC_` vai dentro do app, e qualquer pessoa consegue ler. Por isso nunca é segredo: chave secret ou `service_role`, senha do banco e tokens só existem no servidor.
@@ -441,7 +457,7 @@ Entram depois, com a primeira tela que precisar: react-hook-form (formulários, 
 | Preferência guardada no aparelho | `src/storage/` |
 | Tipo usado por várias features, ou gerado do banco | `src/types/` |
 | Imagem, ícone, fonte, som | `assets/` (nunca Base64) |
-| Mudança no banco | foca-app, enquanto a `supabase/` estiver inativa |
+| Mudança no banco | foca-app, enquanto a `supabase/` estiver inativa; o que uma tela espera e ainda não existe vai antes para `docs/pendencias-servidor.md` |
 | Regra de negócio (preço, acesso, prazo, permissão) | Servidor (view, RPC ou função), nunca no app |
 | Teste de uma peça | Ao lado dela: `X.test.ts(x)` |
 | Teste de várias partes juntas | `__tests__/` |
@@ -559,9 +575,9 @@ app ──► screens ──► features ──► components ──► theme ·
 
 | Assunto | Onde vai morar | Quando |
 |---|---|---|
-| Login, cadastro, sessão e rotas protegidas | `features/auth`, `screens/Login`…, grupos `(auth)` e `(app)` com `Stack.Protected` | Fase de migração |
+| Login com o Google e com a Apple | `features/auth` | Fora por enquanto (decisão do Miguel de 14/12/2026) |
 | Telas da v2 (foca-mobile) | `screens/` e `features/`; tokens conferidos com o `theme/` | Fase de migração |
-| Formulários | react-hook-form + zod, dentro da feature | Com o primeiro formulário |
+| Formulários longos | react-hook-form, com as regras de cada campo vindas das funções testadas da feature (`rules.validate`); o zod entra quando um formulário pedir um esquema inteiro. Os do login e o onboarding (passo a passo) usam estado simples. Em uso nos dados pessoais (Fase 01, Etapa 3) | Já em uso |
 | Notificações push | `features/notificacoes` + `expo-notifications`; o que for nativo, em `plugins/` ou `modules/` | Fase própria |
 | Compras nas lojas (Google Play e Apple) | `features/compras` | Fase própria |
 | Player das aulas | `features/aulas` | Fase de migração |
@@ -569,7 +585,6 @@ app ──► screens ──► features ──► components ──► theme ·
 | Monitoramento de erros (ex.: Sentry) | `lib/logger.ts`, já preparado | Decisão futura (conta e custo) |
 | Atualização pelo ar (EAS Update) | `app.config.ts` + `eas.json` | Decisão futura |
 | Migrations e funções do banco | `supabase/` | Fase de mudança com o Kadu |
-| Saída do diagnóstico da rota `/` | A primeira tela de produto assume `/`; o diagnóstico pode virar rota só de desenvolvimento | Com a primeira tela de produto |
 
 ## 12. Pendências fora do código
 
@@ -595,3 +610,7 @@ app ──► screens ──► features ──► components ──► theme ·
   - paleta com os nomes do foca-app (gelo, marinho, amarelo, verde-mar, magenta, vermelho e laranja), no lugar dos nomes da v1 (turquesa claro, laranja pastel, carmim, azure e azul). O laranja `#ec8e5d`, que faltava, entrou como `warning`;
   - o pnpm não instala as skills para agentes que vêm nos pacotes (a do `expo-sqlite` foi negada em `permissions`, no `pnpm-workspace.yaml`).
 - **14/12/2026 (Miguel, depois da Etapa 3):** modelo do tema escuro em `src/theme/themes.ts`, com os mesmos nomes de uso do claro e as cores vazias para o Miguel escolher. O app continua só claro até as cores serem escolhidas e o modo escuro ser ligado (seção 5).
+- **14/12/2026 (Fase 01, Etapa 1):** tokens e peças do novo design; fontes da marca embutidas; `@expo/vector-icons` para os ícones; rota `/dev/pecas` só em development; modais desenhados por `Sheet`/`Dialog` e apresentados pelo Expo Router, sem lib de bottom sheet.
+- **14/12/2026 (Fase 01, Etapa 2):** login por e-mail com `features/auth`, modo visitante, rotas protegidas `(auth)`/`(app)`/`nova-senha` e abas com `expo-router/ui`; o diagnóstico saiu do `/` para `/dev/diagnostico`. O login com o Google e com a Apple ficou fora por enquanto (Miguel).
+- **15/12/2026 (Fase 01, Etapa 3):** `features/perfil` (onboarding pelo `onboarding_deve_mostrar`, dados pessoais com react-hook-form, foto com `expo-image-picker` + `expo-image-manipulator` + `expo-file-system`, exclusão de conta com prazo); o plano atual fica oculto até o foca-app ter a porta do aluno (Miguel); `docs/pendencias-servidor.md` criado.
+- **16/12/2026 (Fase 01, Etapa 4):** `features/catalogo` (Início, aba Cursos, Catálogo FocaFlix, paywall e sheets de compra, só com a interface). Uma Início só até a `minha_assinatura()` existir; as ofertas do FocaFlix seguem a `oferta_focaflix`; o pop-up automático segue a `popup_focaflix`, como no PWA; os cartões só abrem os sheets até a tela do curso (Miguel). A navegação dos cartões mora nas telas, porque feature não conhece rota.

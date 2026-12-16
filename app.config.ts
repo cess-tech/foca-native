@@ -30,6 +30,20 @@ const VARIANT_INFO: Record<AppVariant, VariantInfo> = {
   },
 };
 
+// Arquivos das fontes da marca, com o peso de cada um (o fontWeight que escolhe o arquivo).
+const FONTES = {
+  uncage: [
+    { path: './assets/fonts/uncage-regular.ttf', weight: 400 },
+    { path: './assets/fonts/uncage-bold.ttf', weight: 700 },
+  ],
+  mozillaText: [
+    { path: './assets/fonts/mozilla-text-regular.ttf', weight: 400 },
+    { path: './assets/fonts/mozilla-text-medium.ttf', weight: 500 },
+    { path: './assets/fonts/mozilla-text-semibold.ttf', weight: 600 },
+    { path: './assets/fonts/mozilla-text-bold.ttf', weight: 700 },
+  ],
+};
+
 // Sem APP_VARIANT, vale development: é o caso da sua máquina. Os perfis do eas.json definem
 // a variante sempre, então um build na nuvem nunca cai neste padrão.
 export function resolveVariant(value: string | undefined): AppVariant {
@@ -91,6 +105,32 @@ export function createAppConfig(variant: AppVariant): ExpoConfig {
       // Idioma do aparelho (src/locale/). Opções padrão: a lista de idiomas para a escolha por
       // app nas configurações do sistema entra quando houver um segundo idioma.
       'expo-localization',
+      // Foto do perfil (src/features/perfil/avatar.ts): os textos que o iPhone mostra ao pedir
+      // acesso às fotos e à câmera. Sem microfone: o app não grava vídeo.
+      [
+        'expo-image-picker',
+        {
+          photosPermission: 'O Foca usa as suas fotos para você escolher a foto do perfil.',
+          cameraPermission: 'O Foca usa a câmera para você tirar a foto do perfil.',
+          microphonePermission: false,
+        },
+      ],
+      // Fontes da marca, embutidas no build (src/theme/tokens.ts, fontFamily). No iOS, o nome da
+      // família vem de dentro do arquivo ("UNCAGE" e "Mozilla Text"). No Android, o nome é o que
+      // está aqui, por isso repete o do iOS: o mesmo nome vale nos dois sistemas, e o peso
+      // (fontWeight) escolhe o arquivo.
+      [
+        'expo-font',
+        {
+          ios: { fonts: [...FONTES.uncage, ...FONTES.mozillaText].map((fonte) => fonte.path) },
+          android: {
+            fonts: [
+              { fontFamily: 'UNCAGE', fontDefinitions: FONTES.uncage },
+              { fontFamily: 'Mozilla Text', fontDefinitions: FONTES.mozillaText },
+            ],
+          },
+        },
+      ],
     ],
     experiments: {
       typedRoutes: true,

@@ -6,11 +6,21 @@ appId: br.com.cessetembro.foca.dev
 # Metro desta máquina): por isso o app precisa ter aberto uma vez com o pnpm start rodando.
 - launchApp
 
-# A tela de diagnóstico abriu. A primeira carga do JavaScript pelo Metro pode demorar.
+# O app abre na entrada ou no Início. Espera um dos dois: a primeira carga do JavaScript pelo
+# Metro pode demorar.
+- extendedWaitUntil:
+    visible:
+      id: '(entrada|inicio)'
+    timeout: 120000
+
+# Desde a Fase 01, o diagnóstico é a rota /dev/diagnostico (só no app de desenvolvimento), aberta
+# pelo link do esquema da variante, com o app já aberto.
+- openLink: foca-dev://dev/diagnostico
+
 - extendedWaitUntil:
     visible:
       id: diagnostico-titulo
-    timeout: 120000
+    timeout: 30000
 
 # A conexão com o Supabase respondeu "Ok (Auth <versão>)". O texto é expressão regular.
 - extendedWaitUntil:

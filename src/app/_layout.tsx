@@ -7,6 +7,7 @@ import { I18nextProvider } from 'react-i18next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ErrorView } from '@/components/ErrorView';
+import { SessionProvider, useSession } from '@/features/auth';
 import { logger } from '@/lib/logger';
 import { queryClient } from '@/lib/queryClient';
 import { i18n } from '@/locale';
@@ -16,7 +17,7 @@ import { navigationTheme } from '@/theme';
 // lugar que monta os providers, controla a splash e captura os erros do app.
 // A área segura (SafeAreaProvider) não entra aqui: o Expo Router já a coloca na raiz.
 
-// A splash nativa fica na tela até o app estar pronto para desenhar a primeira tela.
+// A splash nativa fica na tela até o app saber se há uma sessão guardada.
 void SplashScreen.preventAutoHideAsync();
 
 // Erro inesperado ao desenhar qualquer tela: registra e mostra o ErrorView com "Tentar de novo".
@@ -30,23 +31,59 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 }
 
 export default function RootLayout() {
-  // Pronto: os textos já estão carregados (o i18n inicia sem esperar) e não há fonte para baixar.
-  // Quando as fontes da marca entrarem, a splash passa a esperar por elas aqui.
-  useEffect(() => {
-    SplashScreen.hide();
-  }, []);
-
   return (
     <GestureHandlerRootView>
       <QueryClientProvider client={queryClient}>
         <I18nextProvider i18n={i18n}>
-          <ThemeProvider value={navigationTheme}>
-            {/* Sem cabeçalho por enquanto: as duas telas são técnicas e trazem o próprio título. */}
-            <Stack screenOptions={{ headerShown: false }} />
-            <StatusBar style="dark" />
-          </ThemeProvider>
+          <SessionProvider>
+            <ThemeProvider value={navigationTheme}>
+              <RootNavigator />
+              <StatusBar style="dark" />
+            </ThemeProvider>
+          </SessionProvider>
         </I18nextProvider>
       </QueryClientProvider>
     </GestureHandlerRootView>
+  );
+}
+
+// Quais grupos de rotas existem agora, pelo estado da sessão (Stack.Protected). Quando o estado
+// muda (entrou, saiu, virou visitante), o Expo Router leva a pessoa para a primeira tela
+// permitida, sem ninguém chamar router.replace. Essa proteção é só de navegação: quem protege o
+// dado é o RLS do banco (docs/estrutura.md, seção 5).
+function RootNavigator() {
+  const { ready, session, isGuest, isRecovering } = useSession();
+
+  // Pronto: a sessão guardada já foi lida, os textos já estão carregados (o i18n inicia sem
+  // esperar) e as fontes vêm embutidas no build (plugin expo-font no app.config.ts).
+  useEffect(() => {
+    if (ready) SplashScreen.hide();
+  }, [ready]);
+
+  if (!ready) {
+    return null;
+  }
+
+  const temAcesso = session !== null || isGuest;
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      {/* Veio do link de nova senha do e-mail: só essa tela, até a senha ser trocada. */}
+      <Stack.Protected guard={isRecovering}>
+        <Stack.Screen name="nova-senha" />
+      </Stack.Protected>
+      <Stack.Protected guard={!isRecovering && temAcesso}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+      <Stack.Protected guard={!isRecovering && !temAcesso}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      {/* As telas técnicas (/dev) também ficam fora durante a recuperação: sem isto, o roteador
+          poderia escolher uma delas como a primeira tela permitida. */}
+      <Stack.Protected guard={!isRecovering}>
+        <Stack.Screen name="dev" />
+      </Stack.Protected>
+      <Stack.Screen name="+not-found" />
+    </Stack>
   );
 }

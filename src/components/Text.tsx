@@ -8,13 +8,16 @@ export type TextProps = RNTextProps & {
   color?: ColorName;
 };
 
-// Texto do app, sempre por variante do tema: title, subtitle, body e caption. O título é
-// anunciado como cabeçalho pelo leitor de tela.
+// As variantes que o leitor de tela anuncia como cabeçalho.
+const CABECALHOS: TextVariant[] = ['display', 'title', 'heading'];
+
+// Texto do app, sempre por variante do tema (display, title, heading, subtitle, body, label e
+// caption).
 export function Text({ variant = 'body', color, style, ...rest }: TextProps) {
   const theme = useTheme();
   return (
     <RNText
-      accessibilityRole={variant === 'title' ? 'header' : undefined}
+      accessibilityRole={CABECALHOS.includes(variant) ? 'header' : undefined}
       {...rest}
       style={[theme.text[variant], color && { color: theme.colors[color] }, style]}
     />
