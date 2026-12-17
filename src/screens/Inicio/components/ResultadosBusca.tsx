@@ -13,7 +13,7 @@ import {
 } from '@/features/catalogo';
 import { spacing } from '@/theme';
 
-import { useAbrirCartao } from '../useAbrirCartao';
+import { useAbrirCartao, useAbrirMeuConteudo } from '../useAbrirCartao';
 
 export type ResultadosBuscaProps = {
   itens: readonly ItemCatalogo[];
@@ -31,6 +31,7 @@ export function ResultadosBusca({ itens, busca, usuarioId }: ResultadosBuscaProp
   const { t } = useTranslation(['catalogo']);
   const { width } = useWindowDimensions();
   const abrir = useAbrirCartao();
+  const abrirMeu = useAbrirMeuConteudo();
   const liberados = useLiberadosQuery(usuarioId, true);
 
   const meus = filtrarPorNome(liberados.data?.itens ?? [], busca, (item) => item.titulo);
@@ -59,6 +60,7 @@ export function ResultadosBusca({ itens, busca, usuarioId }: ResultadosBuscaProp
               <MeuConteudoPoster
                 item={item}
                 indice={indice}
+                onPress={abrirMeu(item)}
                 testID={`inicio-busca-meu-${item.id}`}
               />
             )}

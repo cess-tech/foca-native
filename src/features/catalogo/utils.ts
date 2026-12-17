@@ -39,15 +39,13 @@ export function estaTrancado(item: ItemCatalogo): boolean {
   return item.secao === 'catalogo' && !item.acessoProprio;
 }
 
-// O que abre ao tocar no cartão, pelo que o servidor já disse: o congresso abre o sheet do
-// congresso, o curso trancado abre o sheet do curso sem turma. null: nada abre por enquanto (a
-// tela do curso entra na Etapa 5).
-export type DestinoDoCartao = 'congresso' | 'sem_turma' | null;
+// O que abre ao tocar no cartão, pelo que o servidor já disse: o conteúdo trancado abre o sheet
+// de compra (o do congresso ou o do curso sem turma); o resto abre a tela do curso.
+export type DestinoDoCartao = 'curso' | 'congresso' | 'sem_turma';
 
 export function destinoDoCartao(item: ItemCatalogo): DestinoDoCartao {
-  if (item.tipo === 'congresso') return 'congresso';
-  if (estaTrancado(item)) return 'sem_turma';
-  return null;
+  if (!estaTrancado(item)) return 'curso';
+  return item.tipo === 'congresso' ? 'congresso' : 'sem_turma';
 }
 
 function cursos(lista: readonly ItemCatalogo[]) {

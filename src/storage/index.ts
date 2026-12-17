@@ -1,7 +1,6 @@
-import KvStore from 'expo-sqlite/kv-store';
-
 import { logger } from '@/lib/logger';
 
+import { kv } from './kv';
 import type { StorageSchema } from './schema';
 
 export type { StorageSchema } from './schema';
@@ -17,13 +16,14 @@ export type Storage<Schema> = {
   remove<Key extends keyof Schema & string>(key: Key): void;
 };
 
-// Camada com tipos sobre o expo-sqlite/kv-store (docs/estrutura.md, seção 5). Usa as funções
-// síncronas do kv-store: preferência é valor pequeno, lido na hora de desenhar a tela, e assim
-// ninguém precisa esperar uma Promise para saber se já viu o onboarding.
+// Camada com tipos sobre o expo-sqlite/kv-store (docs/estrutura.md, seção 5); no navegador, sobre
+// o localStorage (kv.web.ts). Usa as funções síncronas: preferência é valor pequeno, lido na hora
+// de desenhar a tela, e assim ninguém precisa esperar uma Promise para saber se já viu o
+// onboarding.
 export function createStorage<Schema extends Record<string, Storable>>(): Storage<Schema> {
   return {
     get(key) {
-      const raw = KvStore.getItemSync(STORAGE_PREFIX + key);
+      const raw = kv.getItemSync(STORAGE_PREFIX + key);
       if (raw === null) {
         return undefined;
       }
@@ -32,15 +32,15 @@ export function createStorage<Schema extends Record<string, Storable>>(): Storag
       } catch (error) {
         // Valor corrompido (ou gravado fora desta camada): apaga e segue como se não existisse.
         logger.warn('storage: valor ilegível apagado', { key, error });
-        KvStore.removeItemSync(STORAGE_PREFIX + key);
+        kv.removeItemSync(STORAGE_PREFIX + key);
         return undefined;
       }
     },
     set(key, value) {
-      KvStore.setItemSync(STORAGE_PREFIX + key, JSON.stringify(value));
+      kv.setItemSync(STORAGE_PREFIX + key, JSON.stringify(value));
     },
     remove(key) {
-      KvStore.removeItemSync(STORAGE_PREFIX + key);
+      kv.removeItemSync(STORAGE_PREFIX + key);
     },
   };
 }

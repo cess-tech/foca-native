@@ -28,12 +28,21 @@ export type MeuConteudoPosterProps = {
   item: MeuConteudo;
   indice: number;
   width?: number;
+  // Cursos e congressos abrem a tela do curso; apostilas e documentos, por enquanto, nada (o
+  // leitor fica para outra rodada).
+  onPress?: () => void;
   testID: string;
 };
 
 // Um item de Minhas compras na Início: a capa para cursos e congressos, o cartão de material para
 // apostilas e documentos.
-export function MeuConteudoPoster({ item, indice, width = 180, testID }: MeuConteudoPosterProps) {
+export function MeuConteudoPoster({
+  item,
+  indice,
+  width = 180,
+  onPress,
+  testID,
+}: MeuConteudoPosterProps) {
   const { t } = useTranslation(['catalogo']);
   const situacao = situacaoDoMeuConteudo(item, t);
 
@@ -62,6 +71,7 @@ export function MeuConteudoPoster({ item, indice, width = 180, testID }: MeuCont
         ) : undefined
       }
       width={width}
+      onPress={onPress}
       testID={testID}
     />
   );

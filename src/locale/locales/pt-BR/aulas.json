@@ -1,0 +1,96 @@
+{
+  "voltar": "Voltar",
+  "aulaDe": "Aula {{numero}} de {{total}}",
+  "assistindoAgora": "Assistindo agora",
+  "concluirAula": "Concluir aula",
+  "aulaConcluida": "Aula concluída",
+  "concluirErro": "Não deu para marcar a aula agora. Tente de novo.",
+  "naoEncontrado": "Este curso não está disponível.",
+  "player": {
+    "tocar": "Tocar",
+    "pausar": "Pausar",
+    "posicao": "Posição do vídeo",
+    "volume": "Volume",
+    "mudo": "Sem som",
+    "telaCheia": "Tela cheia",
+    "sairTelaCheia": "Sair da tela cheia",
+    "mostrarControles": "Mostrar ou esconder os controles",
+    "erro": "Não deu para carregar o vídeo. Confira a internet e tente de novo.",
+    "tentarDeNovo": "Tentar de novo",
+    "abrirConteudo": "Abrir conteúdo",
+    "semVideo": "Esta aula ainda não tem vídeo."
+  },
+  "curso": {
+    "gratuito": "Curso gratuito",
+    "noPlano": "Incluído no seu plano",
+    "comprado": "Curso comprado",
+    "congresso": "Congresso",
+    "aulas_one": "{{count}} aula",
+    "aulas_other": "{{count}} aulas",
+    "concluidas_one": "{{feitas}} de {{count}} aula concluída",
+    "concluidas_other": "{{feitas}} de {{count}} aulas concluídas",
+    "prazoAssinatura": "Assista quando quiser",
+    "prazoAvulso": "Acesso liberado até {{data}}",
+    "prazoAvulsoSemData": "Acesso liberado",
+    "prazoTurma_zero": "Aulas até {{data}} · termina hoje",
+    "prazoTurma_one": "Aulas até {{data}} · falta {{count}} dia",
+    "prazoTurma_other": "Aulas até {{data}} · faltam {{count}} dias",
+    "prazoTurmaSemDias": "Aulas até {{data}}",
+    "estreia": "Estreia dia {{data}}",
+    "reabre": "Reabre dia {{data}}"
+  },
+  "fechado": {
+    "estreiaTitulo": "As aulas ainda não começaram",
+    "encerradoTitulo": "Esta turma encerrou",
+    "encerradoTexto": "Veja como continuar assistindo a este curso.",
+    "verOpcoes": "Ver opções"
+  },
+  "certificado": {
+    "titulo": "Certificado de {{horas}} h",
+    "tituloSemHoras": "Certificado",
+    "soliciteAte": "Solicite até {{quando}}",
+    "pelaApostila": "Com a apostila completa",
+    "pelaApostilaHoras": "{{horas}} h complementares + apostila completa",
+    "peloPlano": "Incluído no seu plano",
+    "solicitar": "Solicitar certificado",
+    "temTitulo": "Você já tem o certificado",
+    "temTexto": "Ele fica na aba Certificados.",
+    "verCertificados": "Ver meus certificados",
+    "aviso": "Pode ser usado como horas complementares, conforme a aceitação da sua instituição."
+  },
+  "abas": {
+    "aulas": "Aulas",
+    "materiais": "Materiais"
+  },
+  "aula": {
+    "numero": "Aula {{numero}}",
+    "concluida": "Concluída",
+    "liberaDia": "Libera dia {{data}}",
+    "bloqueada": "Ainda não abriu",
+    "modulo": "Módulo {{numero}} · {{nome}}",
+    "moduloAbre": "Módulo {{numero}} · {{nome}} · abre dia {{data}}",
+    "outrasAulas": "Outras aulas",
+    "semAulas": "As aulas deste curso ainda não foram publicadas."
+  },
+  "material": {
+    "abrir": "Abrir",
+    "bonusDoCertificado": "Incluso na compra do certificado",
+    "liberaDia": "Libera dia {{data}}",
+    "bloqueado": "Bloqueado",
+    "semMateriais": "Este curso não tem materiais."
+  },
+  "recomendados": {
+    "titulo": "Recomendados pra você",
+    "texto": "Outros cursos de {{area}}."
+  },
+  "mandouBem": {
+    "aulaConcluida": "Aula {{numero}} concluída",
+    "titulo": "MANDOU BEM!",
+    "texto": "Mais uma aula de {{curso}} no seu caminho.",
+    "textoCertificado": "Já pensou em levar esse curso pro currículo? Solicite o certificado de {{curso}}.",
+    "textoCertificadoHoras": "Já pensou em levar esse curso pro currículo? Solicite o certificado de {{horas}} h de {{curso}}.",
+    "prazo": "Dá pra solicitar até {{quando}}.",
+    "solicitar": "Solicitar certificado",
+    "continuar": "Continuar assistindo"
+  }
+}

@@ -26,9 +26,8 @@ Top 10, Minhas compras, apostilas, documentos, congressos e as ofertas do FocaFl
 - **Plataforma da loja:** `STORE_PLATFORM` (`google_play` ou `apple`) nas portas de plano e de
   oferta, e `STORE_CHANNEL` (`play` ou `apple`) na referência dos eventos do pop-up, iguais às
   do PWA (`@/env`).
-- **Toque nos cartões:** a feature diz o destino (`destinoDoCartao`: o congresso abre o sheet
-  do congresso e o curso trancado, o do curso sem turma), e cada tela faz a navegação, porque
-  feature não conhece rota (`docs/estrutura.md`, seção 5). Os outros cartões ficam sem toque até
-  a tela do curso (Etapa 5).
+- **Toque nos cartões:** a feature diz o destino (`destinoDoCartao`: o congresso trancado abre o
+  sheet do congresso, o curso trancado o do curso sem turma, e o resto a tela do curso), e cada
+  tela faz a navegação, porque feature não conhece rota (`docs/estrutura.md`, seção 5).
 - **Compra:** nenhuma nesta fase. Os botões abrem o paywall e os sheets, que só fecham. O
   `registrar_intencao_compra` fica só no PWA.

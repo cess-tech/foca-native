@@ -65,9 +65,13 @@ export function createAppConfig(variant: AppVariant): ExpoConfig {
     slug: 'foca-native',
     version: '1.0.0',
     orientation: 'portrait',
-    // Só iOS e Android. A lista fica explícita porque o react-dom continua instalado (o
-    // expo-router exige) e, sem ela, o Expo acrescentaria a web sozinho.
-    platforms: ['ios', 'android'],
+    // iOS e Android em todas as variantes. A web entra só na de desenvolvimento, para testar e
+    // programar no navegador do computador (pnpm web), com a recarga na hora. Ela não é a web do
+    // aluno, que continua sendo o foca-app (PWA): nas variantes de preview e produção a lista
+    // fica sem a web, e o Expo se recusa a abrir o app no navegador. A lista fica explícita
+    // porque o react-dom está instalado (o expo-router exige) e, sem ela, o Expo acrescentaria a
+    // web em todas as variantes.
+    platforms: variant === 'development' ? ['ios', 'android', 'web'] : ['ios', 'android'],
     // Só tema claro, como o Foca é hoje. No Android, quem aplica isto é o expo-system-ui.
     userInterfaceStyle: 'light',
     scheme: info.scheme,

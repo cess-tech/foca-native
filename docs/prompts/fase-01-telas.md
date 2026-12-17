@@ -233,6 +233,16 @@ A memória da rodada (`docs/memoria/2026-12-14-fase-01-telas.md`) é atualizada 
 
 ## Etapa 5: curso e aula
 
+> Ajustada em 16/12/2026 com as decisões do Miguel durante a etapa:
+>
+> - "Solicitar certificado" leva à aba Certificados (a solicitação é da Etapa 6);
+> - o "Mandou bem!" aparece a cada aula concluída e só oferece o certificado à venda;
+> - Recomendados: cursos da mesma área, do catálogo;
+> - o player é o do foca-mobile reescrito, com a camada de controles e a tela cheia
+>   (`expo-screen-orientation`).
+>
+> O contrato da tela vem do PWA (`foca-app/src/Curso.jsx`).
+
 1. **`features/aulas`:** acesso (`rpc_acesso_conteudo`), aulas, materiais, progresso (upsert com chave `usuario_id,item_id`), com mutation que invalida o progresso e o catálogo.
 2. **Player:** o mesmo do foca-mobile, se aprovado na Etapa 0, num componente da feature.
 3. **Curso (`screens/Curso`, rota `curso/[id]`):**
@@ -244,6 +254,16 @@ A memória da rodada (`docs/memoria/2026-12-14-fase-01-telas.md`) é atualizada 
 ⏸️ **PARADA 5.**
 
 ## Etapa 6: Certificados
+
+> Ajustada em 16/12/2026 com as decisões do Miguel durante a etapa:
+>
+> - emitir pelo plano é de verdade (`solicitar_certificado_assinatura`), com o "Certificado
+>   confirmado" depois;
+> - "Cursos que você assistiu": os emitíveis que a pessoa começou;
+> - a compra do certificado é um sheet só de interface (`comprar-certificado/[id]`);
+> - "Ver" abre o "Certificado pronto" (prévia, Baixar PDF e Compartilhar).
+>
+> A referência é o PWA (`foca-app/src/Certificados.jsx` e as Edges).
 
 1. **`features/certificados`:**
    - seus certificados (com a nota fiscal e o bônus);

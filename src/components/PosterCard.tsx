@@ -22,6 +22,8 @@ export type PosterCardProps = {
   overlay?: ReactNode;
   width?: number;
   onPress?: () => void;
+  // O que o leitor de tela anuncia. O padrão junta a linha de cima, o título e o subtítulo.
+  accessibilityLabel?: string;
   testID: string;
 };
 
@@ -39,6 +41,7 @@ export function PosterCard({
   overlay,
   width = 200,
   onPress,
+  accessibilityLabel,
   testID,
 }: PosterCardProps) {
   const theme = useTheme();
@@ -48,7 +51,9 @@ export function PosterCard({
       disabled={!onPress}
       testID={testID}
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={[eyebrow, title, subtitle].filter(Boolean).join(', ')}
+      accessibilityLabel={
+        accessibilityLabel ?? [eyebrow, title, subtitle].filter(Boolean).join(', ')
+      }
       style={({ pressed }) => [{ width }, styles.container, pressed && styles.pressed]}
     >
       <View

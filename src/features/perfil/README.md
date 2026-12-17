@@ -14,6 +14,8 @@ e a exclusão de conta com prazo.
 - **Plano atual:** não aparece. O aluno não tem porta para ler o plano vigente
   (`docs/pendencias-servidor.md`, item 1). O Perfil mostra só as ofertas (`planos_seteplay`).
 - **Foto** (`avatar.ts`): bucket privado `avatares`, `<uid>/avatar.jpg`, JPEG quadrado de até
-  512 px, como no foca-app. Exibição por URL assinada de 1 h (`useAvatarUrlQuery`).
+  512 px, como no foca-app. Exibição por URL assinada de 1 h (`useAvatarUrlQuery`). Os bytes da
+  foto saem do `bytes.ts` (`expo-file-system`) no celular e do `bytes.web.ts` (`fetch`) no
+  navegador.
 - **Exclusão:** pelas RPCs novas (`minha_exclusao`, `solicitar_minha_exclusao` e
   `recuperar_minha_conta`), não pela Edge `excluir-conta`, que é só dos apps antigos.

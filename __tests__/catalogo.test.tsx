@@ -364,16 +364,23 @@ describe('aba Cursos', () => {
 describe('Catálogo FocaFlix', () => {
   beforeEach(comSessao);
 
-  it('com a oferta, mostra a barra; o curso liberado não abre nada', async () => {
+  it('com a oferta, mostra a barra que abre o paywall', async () => {
     mockRpc('oferta_focaflix', { data: { mostrar: true }, error: null });
     await renderRouter('./src/app', { initialUrl: '/catalogo-focaflix' });
 
     expect(await screen.findByTestId('catalogo-curso-neuro')).toBeOnTheScreen();
     expect(await screen.findByTestId('catalogo-barra')).toBeOnTheScreen();
-    expect(screen.getByTestId('catalogo-curso-liberacao')).toBeDisabled();
 
     await fireEvent.press(screen.getByTestId('catalogo-barra-assinar'));
     expect(await screen.findByTestId('paywall')).toBeOnTheScreen();
+  });
+
+  it('o curso que a pessoa comprou abre a tela do curso', async () => {
+    await renderRouter('./src/app', { initialUrl: '/catalogo-focaflix' });
+
+    await fireEvent.press(await screen.findByTestId('catalogo-curso-liberacao'));
+    expect(await screen.findByTestId('curso')).toBeOnTheScreen();
+    expect(screen).toHavePathname('/curso/liberacao');
   });
 
   it('sem a oferta, nem faixa nem barra', async () => {

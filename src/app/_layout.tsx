@@ -11,7 +11,7 @@ import { SessionProvider, useSession } from '@/features/auth';
 import { logger } from '@/lib/logger';
 import { queryClient } from '@/lib/queryClient';
 import { i18n } from '@/locale';
-import { navigationTheme } from '@/theme';
+import { navigationTheme, useFontsReady } from '@/theme';
 
 // O layout da raiz faz o papel do App.tsx do Bluesky (docs/estrutura.md, seção 5): é o único
 // lugar que monta os providers, controla a splash e captura os erros do app.
@@ -53,14 +53,16 @@ export default function RootLayout() {
 // dado é o RLS do banco (docs/estrutura.md, seção 5).
 function RootNavigator() {
   const { ready, session, isGuest, isRecovering } = useSession();
+  const fontsReady = useFontsReady();
 
   // Pronto: a sessão guardada já foi lida, os textos já estão carregados (o i18n inicia sem
-  // esperar) e as fontes vêm embutidas no build (plugin expo-font no app.config.ts).
+  // esperar) e as fontes estão prontas. No celular elas vêm embutidas no build (plugin expo-font
+  // no app.config.ts); no navegador, o useFontsReady espera o carregamento.
   useEffect(() => {
-    if (ready) SplashScreen.hide();
-  }, [ready]);
+    if (ready && fontsReady) SplashScreen.hide();
+  }, [ready, fontsReady]);
 
-  if (!ready) {
+  if (!ready || !fontsReady) {
     return null;
   }
 

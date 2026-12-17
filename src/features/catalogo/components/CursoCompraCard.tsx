@@ -1,11 +1,11 @@
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { Text } from '@/components/Text';
-import { fontWeight, radius, shadow, spacing, useTheme } from '@/theme';
+import { fontWeight, opacity, radius, shadow, spacing, useTheme } from '@/theme';
 
 import type { MeuConteudo } from '../api';
 import { situacaoDoMeuConteudo } from './MeuConteudoPoster';
@@ -13,25 +13,31 @@ import { situacaoDoMeuConteudo } from './MeuConteudoPoster';
 export type CursoCompraCardProps = {
   item: MeuConteudo;
   width?: number;
+  // Cursos e congressos abrem a tela do curso ("Continuar aula"). Apostilas e documentos ficam
+  // sem toque por enquanto (o leitor é de outra rodada).
+  onPress?: () => void;
   testID: string;
 };
 
-// Um item de Minhas compras na aba Cursos: a capa pequena ao lado do título e de até quando vale.
-// O "Continuar aula" entra com a tela do curso (Etapa 5).
-export function CursoCompraCard({ item, width = 300, testID }: CursoCompraCardProps) {
+// Um item de Minhas compras na aba Cursos (design 6): a capa pequena ao lado do título, de até
+// quando vale e do "Continuar aula".
+export function CursoCompraCard({ item, width = 300, onPress, testID }: CursoCompraCardProps) {
   const { t } = useTranslation(['catalogo']);
   const theme = useTheme();
   const situacao = situacaoDoMeuConteudo(item, t);
   const material = item.tipo === 'apostila' || item.tipo === 'documento';
 
   return (
-    <View
+    <Pressable
+      onPress={onPress}
+      disabled={!onPress}
       testID={testID}
-      accessible
+      accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={[item.titulo, situacao].filter(Boolean).join(', ')}
-      style={[
+      style={({ pressed }) => [
         styles.cartao,
         { width, backgroundColor: theme.colors.background, borderColor: theme.colors.borderInfo },
+        pressed && styles.pressed,
       ]}
     >
       <View style={[styles.capa, { backgroundColor: theme.colors.surfaceMuted }]}>
@@ -46,8 +52,13 @@ export function CursoCompraCard({ item, width = 300, testID }: CursoCompraCardPr
           {item.titulo}
         </Text>
         {situacao ? <Badge label={situacao} tone="successSoft" size="lg" /> : null}
+        {onPress ? (
+          <Text color="link" style={styles.continuar}>
+            {t('catalogo:cartao.continuarAula')}
+          </Text>
+        ) : null}
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -75,5 +86,11 @@ const styles = StyleSheet.create({
   },
   titulo: {
     fontWeight: fontWeight.bold,
+  },
+  continuar: {
+    fontWeight: fontWeight.bold,
+  },
+  pressed: {
+    opacity: opacity.pressed,
   },
 });

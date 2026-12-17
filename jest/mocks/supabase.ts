@@ -23,11 +23,12 @@ export const supabase = {
   from: jest.fn(),
   rpc: jest.fn(),
   storage: { from: jest.fn() },
+  functions: { invoke: jest.fn() },
 };
 
-// --- Tabelas, RPCs e Storage -----------------------------------------------------------------
-// Cada tabela, RPC e bucket responde o que o teste combinou com mockTable, mockRpc e
-// mockStorage; sem combinação, responde vazio e sem erro. As consultas ficam registradas em
+// --- Tabelas, RPCs, Storage e Edge Functions ----------------------------------------------------
+// Cada tabela, RPC, bucket e Edge Function responde o que o teste combinou com mockTable,
+// mockRpc, mockStorage e mockFunction; sem combinação, responde vazio e sem erro. As consultas ficam registradas em
 // queryCalls, para o teste conferir filtros e gravações.
 
 type Resposta = { data: unknown; error: unknown };
@@ -35,6 +36,7 @@ type Resposta = { data: unknown; error: unknown };
 const tabelas = new Map<string, Resposta[]>();
 const rpcs = new Map<string, Resposta[]>();
 const buckets = new Map<string, Record<string, Resposta>>();
+const funcoes = new Map<string, Resposta[]>();
 
 export type QueryCall = { table: string; calls: { method: string; args: unknown[] }[] };
 export const queryCalls: QueryCall[] = [];
@@ -53,6 +55,10 @@ export function mockRpc(nome: string, ...respostas: Resposta[]) {
 
 export function mockStorage(bucket: string, metodos: Record<string, Resposta>) {
   buckets.set(bucket, metodos);
+}
+
+export function mockFunction(nome: string, ...respostas: Resposta[]) {
+  funcoes.set(nome, respostas);
 }
 
 function proxima(fila: Resposta[] | undefined): Resposta {
@@ -121,7 +127,11 @@ export function resetSupabaseMock() {
   tabelas.clear();
   rpcs.clear();
   buckets.clear();
+  funcoes.clear();
   queryCalls.length = 0;
+  supabase.functions.invoke.mockImplementation((nome: string) =>
+    Promise.resolve(proxima(funcoes.get(nome))),
+  );
   supabase.from.mockImplementation((table: string) => construtor(table));
   supabase.rpc.mockImplementation((nome: string) => Promise.resolve(proxima(rpcs.get(nome))));
   supabase.storage.from.mockImplementation((bucket: string) => {

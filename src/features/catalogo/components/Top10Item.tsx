@@ -13,20 +13,17 @@ export type Top10ItemProps = {
   // 1 a 10, na ordem do servidor.
   posicao: number;
   width?: number;
+  onPress?: () => void;
   testID: string;
 };
 
 const TAMANHO_NUMERO = 96;
 
 // Um curso do Top 10: a capa com o número grande da posição saindo pela esquerda, embaixo.
-export function Top10Item({ item, posicao, width = 160, testID }: Top10ItemProps) {
+export function Top10Item({ item, posicao, width = 160, onPress, testID }: Top10ItemProps) {
   const { t } = useTranslation(['catalogo']);
   return (
-    <View
-      style={[styles.container, { width: width + spacing.lg }]}
-      accessible
-      accessibilityLabel={[t('catalogo:cartao.posicao', { posicao }), item.nome].join(', ')}
-    >
+    <View style={[styles.container, { width: width + spacing.lg }]}>
       <View style={styles.capa}>
         <PosterCard
           imageUri={item.capa}
@@ -34,6 +31,8 @@ export function Top10Item({ item, posicao, width = 160, testID }: Top10ItemProps
           subtitle={item.categoriaNome ?? undefined}
           locked={estaTrancado(item)}
           width={width}
+          onPress={onPress}
+          accessibilityLabel={[t('catalogo:cartao.posicao', { posicao }), item.nome].join(', ')}
           testID={testID}
         />
       </View>

@@ -123,10 +123,11 @@ describe('seções', () => {
     expect(estaTrancado(item({ id: 'a', acessoProprio: true }))).toBe(false);
     expect(estaTrancado(item({ id: 'a', secao: 'no_ar' }))).toBe(false);
 
-    expect(destinoDoCartao(item({ id: 'a', tipo: 'congresso', secao: 'no_ar' }))).toBe('congresso');
+    expect(destinoDoCartao(item({ id: 'a', tipo: 'congresso' }))).toBe('congresso');
+    expect(destinoDoCartao(item({ id: 'a', tipo: 'congresso', secao: 'no_ar' }))).toBe('curso');
     expect(destinoDoCartao(item({ id: 'a' }))).toBe('sem_turma');
-    expect(destinoDoCartao(item({ id: 'a', secao: 'no_ar' }))).toBeNull();
-    expect(destinoDoCartao(item({ id: 'a', acessoProprio: true }))).toBeNull();
+    expect(destinoDoCartao(item({ id: 'a', secao: 'no_ar' }))).toBe('curso');
+    expect(destinoDoCartao(item({ id: 'a', acessoProprio: true }))).toBe('curso');
   });
 
   it('edição do congresso só com número e sigla', () => {

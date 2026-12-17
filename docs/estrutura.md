@@ -108,7 +108,7 @@ O social-app do Bluesky é um app grande em React Native e Expo, de código aber
 | ALF, um design system próprio publicado como pacote | `theme/` com tokens + `StyleSheet` do React Native | Um design system próprio é um projeto à parte; tokens resolvem e funcionam com qualquer exemplo da documentação |
 | MMKV para guardar dados no aparelho | `expo-sqlite/kv-store` | É o mesmo motor que o guia oficial do Expo usa para a sessão do Supabase: um motor só, mantido pela Expo |
 | oxlint | ESLint (via `expo lint`) | O ESLint é o padrão documentado pelo Expo |
-| iOS, Android e web | Só iOS e Android | A web do aluno continua sendo o foca-app e o admin continua web |
+| iOS, Android e web | iOS e Android; a web só na variante de desenvolvimento, para testar no navegador | A web do aluno continua sendo o foca-app e o admin continua web. A web daqui serve só para testar e programar com a recarga na hora (Miguel, 16/12/2026) |
 
 ### 3.2 Os princípios
 
@@ -173,6 +173,7 @@ O social-app do Bluesky é um app grande em React Native e Expo, de código aber
 - **O que é:** imitações de pacotes de `node_modules`, por exemplo um `expo-sqlite/kv-store` em memória. O Jest usa sozinho quando o caminho bate com o nome do pacote.
 - **Regra:** todo mock começa com um comentário dizendo por que existe.
 - **Não entra:** mock de módulo nosso, que fica em `jest/mocks/`.
+- **Hoje:** `expo-constants`, `expo-network`, `expo-sqlite`, `react-native-youtube-iframe` (o player, que no Jest não tem WebView; guarda as props para o teste fazer o vídeo terminar), `expo-screen-orientation` (girar a tela) e `expo-sharing` (a folha de compartilhar do sistema). O `jest/mocks/supabase.ts` imita também as Edge Functions (`mockFunction`).
 
 ### `patches/`
 
@@ -237,10 +238,10 @@ As travas automáticas. Ver a seção 9.8.
   export { PerfilScreen as default } from '@/screens/Perfil';
   ```
 
-- **Hoje** (Fase 01, Etapas 2 a 4):
+- **Hoje** (Fase 01, Etapas 2 a 6):
   - `_layout.tsx`: providers, `SessionProvider`, splash (espera a sessão guardada), ErrorBoundary e as rotas protegidas;
   - `(auth)/`: entrada, criar-conta e esqueci-senha;
-  - `(app)/_layout.tsx`: pelo servidor, mostra a conta desativada (exclusão agendada), o `onboarding` (perfil incompleto) ou as abas, com `dados-conta`, `excluir-conta` e `catalogo-focaflix` por cima delas, o paywall `focaflix` (`transparentModal`) e os sheets `congresso/[id]` e `curso-sem-turma/[id]` (`formSheet` com `fitToContents`);
+  - `(app)/_layout.tsx`: pelo servidor, mostra a conta desativada (exclusão agendada), o `onboarding` (perfil incompleto) ou as abas, com `dados-conta`, `excluir-conta`, `catalogo-focaflix`, `curso/[id]`, `certificado/[id]`, `solicitar-certificado` e `consultar-certificados` por cima delas, o paywall `focaflix` e o "Mandou bem!" `aula-concluida` (`transparentModal`) e os sheets `congresso/[id]`, `curso-sem-turma/[id]`, `comprar-certificado/[id]` e `certificado-confirmado` (`formSheet` com `fitToContents`);
   - `(app)/(tabs)/`: as cinco abas (Início, Cursos, Certificados, Notificações e Perfil), com a barra do design feita com as abas personalizáveis do Expo Router (`expo-router/ui`);
   - `nova-senha.tsx` (link do e-mail), `+native-intent.tsx` (manda os links de login para `/`), `dev/` (diagnóstico e peças, só em development) e `+not-found.tsx`.
   - As pilhas estão sem cabeçalho: as telas do design trazem o próprio topo.
@@ -252,7 +253,7 @@ As travas automáticas. Ver a seção 9.8.
 - **Estrutura:** uma pasta por tela, com `index.tsx` exportando `XxxScreen`. Peças que só aquela tela usa ficam em `screens/Xxx/components/`.
 - **O que não entra:** chamada direta ao Supabase (a tela usa os hooks da feature), regra de negócio e texto solto (a tela usa `t()`).
 - **Nomes:** PascalCase em português: `screens/Perfil/`, `screens/MeusConteudos/`.
-- **Hoje:** `Entrada/` (com `components/Cabecalho.tsx`), `CriarConta/`, `EsqueciSenha/` e `NovaSenha/`; `Onboarding/`, `Perfil/` (com `components/CartaoPlanos.tsx`), `DadosConta/` (com os formulários do certificado e do perfil), `ExcluirConta/` e `ContaDesativada/`; as abas `Inicio/` (com o cabeçalho, a busca e o fim "Tem muito mais") e `Cursos/`, o `CatalogoFocaflix/`, o `PaywallFocaflix/` e os sheets `CongressoSheet/` e `CursoSemTurmaSheet/`; `Certificados/` e `Notificacoes/`, provisórias até as próximas etapas; e as técnicas `Diagnostico/`, `Pecas/` e `NaoEncontrado/`.
+- **Hoje:** `Entrada/` (com `components/Cabecalho.tsx`), `CriarConta/`, `EsqueciSenha/` e `NovaSenha/`; `Onboarding/`, `Perfil/` (com `components/CartaoPlanos.tsx`), `DadosConta/` (com os formulários do certificado e do perfil), `ExcluirConta/` e `ContaDesativada/`; as abas `Inicio/` (com o cabeçalho, a busca e o fim "Tem muito mais") e `Cursos/`, o `CatalogoFocaflix/`, o `PaywallFocaflix/` e os sheets `CongressoSheet/` e `CursoSemTurmaSheet/`; o `Curso/` (com o player, a lista de aulas e os recomendados) e o `AulaConcluida/`; a aba `Certificados/`, o `CertificadoPronto/`, o `SolicitarCertificado/`, o `ConsultarCertificados/` e os sheets `ComprarCertificadoSheet/` e `CertificadoConfirmado/`; `Notificacoes/`, provisória até a Etapa 7; e as técnicas `Diagnostico/`, `Pecas/` e `NaoEncontrado/`.
 
 ### `src/features/`: assuntos do Foca
 
@@ -278,7 +279,7 @@ As travas automáticas. Ver a seção 9.8.
   - Feature não importa tela nem rota.
   - Só as features importam o cliente do Supabase (`@/lib/supabase`). O lint barra nos outros lugares.
   - Regra de negócio (preço, acesso, janela da turma, quem pode o quê) não mora aqui, e sim no servidor. A feature busca e exibe.
-- **Hoje:** `auth/` (login por e-mail, sessão, modo visitante e links dos e-mails), `perfil/` (perfil, onboarding, foto, ofertas de plano e exclusão de conta), `catalogo/` (catálogo do aluno, Top 10, Minhas compras, apostilas, documentos e as ofertas do FocaFlix) e `diagnostico/`, a feature técnica que confere a conexão com o Supabase.
+- **Hoje:** `auth/` (login por e-mail, sessão, modo visitante e links dos e-mails), `perfil/` (perfil, onboarding, foto, ofertas de plano e exclusão de conta), `catalogo/` (catálogo do aluno, Top 10, Minhas compras, apostilas, documentos e as ofertas do FocaFlix), `aulas/` (acesso, aulas, materiais, progresso e o player do YouTube), `certificados/` (os da pessoa, emitir pelo plano, à venda, plataforma anterior, consulta, PDF e imagem) e `diagnostico/`, a feature técnica que confere a conexão com o Supabase.
 
 ### `src/components/`: peças genéricas
 
@@ -290,7 +291,7 @@ As travas automáticas. Ver a seção 9.8.
   - Todo elemento tocável tem `accessibilityLabel` e `testID`.
   - Um arquivo quando cabe num arquivo (`Button.tsx` + `Button.test.tsx`). Vira pasta (`Button/index.tsx`, `Button/index.ios.tsx`) só quando crescer ou tiver versão por plataforma.
   - Antes de criar uma peça, procure se já existe.
-- **Hoje** (Fase 01, Etapas 1 a 4): as peças do novo design.
+- **Hoje** (Fase 01, Etapas 1 a 6): as peças do novo design.
   - Base: `Text` (display, title, heading, subtitle, body, label e caption), `Button` (primary, secondary, cta, contrast, soft e ghost; tamanhos md e sm; ícones), `Icon` (Ionicons, do `@expo/vector-icons`), `Screen`, `Loading` e `ErrorView`.
   - Campos e escolhas: `TextField` (com `trailing`), `SearchField`, `Chip`, `Badge`, `SegmentedTabs`, `OptionCard`, `ActionCard` (as opções dos sheets de compra) e `IconButton`.
   - Navegação: `TabBarButton` (botão da barra de abas) e `ComingSoon` (aba provisória).
@@ -316,7 +317,7 @@ As travas automáticas. Ver a seção 9.8.
     2. o `useTheme()` escolhe o tema pelo `useColorScheme()` do React Native;
     3. o tema de navegação ganha a versão escura, a partir do `DarkTheme` do Expo Router, e a `StatusBar` acompanha o tema;
     4. o `userInterfaceStyle` do `app.config.ts` passa de `light` para `automatic`. No Android, isso depende do `expo-system-ui`, que já está instalado. É configuração nativa: pede build novo.
-  - **Fontes da marca** (Fase 01): Uncage (família `UNCAGE`) só nas chamadas em caixa alta (variante `display`) e Mozilla Text no resto, embutidas pelo plugin `expo-font` com o mesmo nome no Android e no iOS. Ver `assets/fonts/README.md`.
+  - **Fontes da marca** (Fase 01): Uncage (família `UNCAGE`) só nas chamadas em caixa alta (variante `display`) e Mozilla Text no resto, embutidas pelo plugin `expo-font` com o mesmo nome no Android e no iOS. Ver `assets/fonts/README.md`. No navegador (`pnpm web`), o plugin não vale: o `fonts.web.ts` carrega os mesmos arquivos na abertura (`useFontsReady`, que o layout da raiz espera). Arquivo ou peso novo entra nos dois lugares.
   - Os tokens foram conferidos com as telas do novo design (PDF "Foca — Telas principais") na Fase 01.
 
 ### `src/locale/`: idiomas e textos
@@ -352,7 +353,7 @@ As travas automáticas. Ver a seção 9.8.
 
 ### `src/storage/`: dados no aparelho
 
-- Armazenamento chave-valor com tipos, em cima do `expo-sqlite/kv-store`.
+- Armazenamento chave-valor com tipos, em cima do `expo-sqlite/kv-store` (`kv.ts`). No navegador (`pnpm web`), em cima do `localStorage` (`kv.web.ts`): o kv-store do expo-sqlite pediria os cabeçalhos COOP e COEP, que bloqueiam o iframe do YouTube.
 - Cada chave é declarada num esquema (`schema.ts`) com o seu tipo; ler ou gravar uma chave não declarada é erro de TypeScript. As chaves têm o prefixo `foca.`.
 - **Regras:** só preferências e marcações locais (ex.: "já viu o onboarding"). Dado que vem do servidor vai para o cache do React Query, e a sessão de login é cuidada pelo próprio cliente do Supabase.
 
@@ -403,7 +404,7 @@ Mesmo depois da mudança, vale a regra do Foca: funcionalidade nova nasce no ser
 
 | Variante | Quando é usada | Nome no aparelho | ID Android e iOS | Supabase |
 |---|---|---|---|---|
-| `development` | `pnpm start` e build de desenvolvimento | Foca (Dev) | `br.com.cessetembro.foca.dev` | foca-dev |
+| `development` | `pnpm start`, `pnpm web` (navegador) e build de desenvolvimento | Foca (Dev) | `br.com.cessetembro.foca.dev` | foca-dev |
 | `preview` | Build de teste interno (EAS) | Foca (Preview) | `br.com.cessetembro.foca.preview` | A definir na fase de publicação |
 | `production` | Build das lojas | Foca | `br.com.cessetembro.foca` | Produção |
 
@@ -539,6 +540,7 @@ app ──► screens ──► features ──► components ──► theme ·
 - Sem `any`, sem `console.log` (use o `logger`) e sem `select('*')`. O motivo do último é custo: cada coluna a mais é tráfego pago, e o Foca já estourou a cota de tráfego (egress) do Supabase.
 - Erro de rede: avise a pessoa, não registre como erro. Erro inesperado: `logger.error`.
 - Mensagem de erro de login nunca revela se o e-mail existe (regra que já vale no foca-app).
+- **Versão para o navegador** (decisão de 16/12/2026): a web serve só para desenvolver (`pnpm web`, variante de desenvolvimento). Quando uma peça usa um módulo que não existe na web, a versão web fica ao lado, com o mesmo nome e o final `.web.ts` ou `.web.tsx`; o Metro escolhe o arquivo pelo final do nome, e quem importa não muda. A versão web segue a assinatura da do celular (`typeof` da do celular, como em `arquivos.web.ts`), e o que as duas usam fica num terceiro arquivo, porque no navegador `./arquivos` já é a própria versão web. Em `src/app/`, só com a versão comum ao lado (regra do Expo Router). Hoje são: `storage/kv`, `theme/fonts`, o miolo do player (`MioloYoutube`), os arquivos do certificado e os bytes da foto do perfil.
 
 ### 9.7 Testes
 
@@ -580,7 +582,7 @@ app ──► screens ──► features ──► components ──► theme ·
 | Formulários longos | react-hook-form, com as regras de cada campo vindas das funções testadas da feature (`rules.validate`); o zod entra quando um formulário pedir um esquema inteiro. Os do login e o onboarding (passo a passo) usam estado simples. Em uso nos dados pessoais (Fase 01, Etapa 3) | Já em uso |
 | Notificações push | `features/notificacoes` + `expo-notifications`; o que for nativo, em `plugins/` ou `modules/` | Fase própria |
 | Compras nas lojas (Google Play e Apple) | `features/compras` | Fase própria |
-| Player das aulas | `features/aulas` | Fase de migração |
+| Player das aulas | `features/aulas/components/player` (`react-native-youtube-iframe` + `react-native-webview`, com a camada de controles do foca-mobile e a tela cheia com `expo-screen-orientation`) | Em uso desde a Fase 01, Etapa 5 |
 | Fontes e ícones definitivos da marca | `assets/fonts/` e `assets/app/` | Quando os arquivos chegarem |
 | Monitoramento de erros (ex.: Sentry) | `lib/logger.ts`, já preparado | Decisão futura (conta e custo) |
 | Atualização pelo ar (EAS Update) | `app.config.ts` + `eas.json` | Decisão futura |
@@ -614,3 +616,6 @@ app ──► screens ──► features ──► components ──► theme ·
 - **14/12/2026 (Fase 01, Etapa 2):** login por e-mail com `features/auth`, modo visitante, rotas protegidas `(auth)`/`(app)`/`nova-senha` e abas com `expo-router/ui`; o diagnóstico saiu do `/` para `/dev/diagnostico`. O login com o Google e com a Apple ficou fora por enquanto (Miguel).
 - **15/12/2026 (Fase 01, Etapa 3):** `features/perfil` (onboarding pelo `onboarding_deve_mostrar`, dados pessoais com react-hook-form, foto com `expo-image-picker` + `expo-image-manipulator` + `expo-file-system`, exclusão de conta com prazo); o plano atual fica oculto até o foca-app ter a porta do aluno (Miguel); `docs/pendencias-servidor.md` criado.
 - **16/12/2026 (Fase 01, Etapa 4):** `features/catalogo` (Início, aba Cursos, Catálogo FocaFlix, paywall e sheets de compra, só com a interface). Uma Início só até a `minha_assinatura()` existir; as ofertas do FocaFlix seguem a `oferta_focaflix`; o pop-up automático segue a `popup_focaflix`, como no PWA; os cartões só abrem os sheets até a tela do curso (Miguel). A navegação dos cartões mora nas telas, porque feature não conhece rota.
+- **16/12/2026 (Fase 01, Etapa 5):** `features/aulas` e a tela do curso. O player é o do foca-mobile reescrito (camada de controles própria e tela cheia em paisagem); "Solicitar certificado" leva à aba Certificados até a Etapa 6; o "Mandou bem!" aparece a cada aula concluída e só oferece o certificado à venda; os Recomendados são cursos da mesma área, do catálogo (Miguel).
+- **16/12/2026 (Fase 01, Etapa 6):** `features/certificados` e as telas dos certificados. Emitir pelo plano é de verdade (`solicitar_certificado_assinatura`), com o "Certificado confirmado"; "Cursos que você assistiu" são os emitíveis que a pessoa começou; a compra do certificado é um sheet só de interface; "Ver" abre o "Certificado pronto" (Miguel). PDF e imagem vão para a folha de compartilhar do sistema (`expo-file-system` + `expo-sharing`).
+- **16/12/2026 (Miguel, depois da Etapa 6):** web só para desenvolver. A variante de desenvolvimento ganha a web (`platforms` no `app.config.ts`) e o comando `pnpm web`, para testar e programar no navegador com a recarga na hora. As de preview e produção continuam só com iOS e Android, e o foca-app continua sendo a web do aluno. As peças com módulo nativo ganham a versão `.web.ts` ao lado (seção 9.6). Sem pacote novo: `react-dom`, `react-native-web` e `@expo/metro-runtime` já estavam instalados.

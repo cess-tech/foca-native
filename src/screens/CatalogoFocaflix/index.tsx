@@ -270,10 +270,10 @@ const styles = StyleSheet.create({
 });
 
 // O que abre ao tocar num cartão do Catálogo: a feature diz o destino, a tela navega (feature não
-// conhece rota). Igual ao da Início; some quando a tela do curso chegar (Etapa 5).
+// conhece rota). Igual ao da Início (uma tela não importa de outra).
 function useAbrirCartao() {
   const router = useRouter();
-  return (item: ItemCatalogo): (() => void) | undefined => {
+  return (item: ItemCatalogo): (() => void) => {
     const destino = destinoDoCartao(item);
     if (destino === 'congresso') {
       return () => router.push({ pathname: '/congresso/[id]', params: { id: item.id } });
@@ -281,6 +281,6 @@ function useAbrirCartao() {
     if (destino === 'sem_turma') {
       return () => router.push({ pathname: '/curso-sem-turma/[id]', params: { id: item.id } });
     }
-    return undefined;
+    return () => router.push({ pathname: '/curso/[id]', params: { id: item.id } });
   };
 }

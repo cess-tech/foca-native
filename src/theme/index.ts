@@ -3,6 +3,7 @@ import { DefaultTheme, type Theme as NavigationTheme } from 'expo-router';
 import { lightTheme, type Theme } from './themes';
 
 export * from './tokens';
+export { useFontsReady } from './fonts';
 export { darkTheme, lightTheme, type ColorName, type TextVariant, type Theme } from './themes';
 
 // O tema em uso. Hoje é sempre o claro: o darkTheme ainda é um modelo com as cores a escolher.

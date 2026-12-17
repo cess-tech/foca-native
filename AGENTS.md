@@ -52,6 +52,7 @@ pnpm expo install --fix      # corrige versões incompatíveis com o SDK
 pnpm dlx expo-doctor         # diagnostica dependências e configuração
 pnpm start                   # sobe o Metro (servidor de desenvolvimento)
 pnpm android                 # build de desenvolvimento no emulador ou celular Android
+pnpm web                     # o app no navegador do computador, só para desenvolver
 pnpm check                   # lint + tipos + testes (+ teste do gatilho da memória)
 pnpm format                  # Prettier em tudo
 pnpm gen:types               # tipos do banco (src/types/database.ts), lidos do foca-dev
@@ -141,6 +142,12 @@ app ──► screens ──► features ──► components ──► theme ·
   sempre. O Claude passa o comando (`pnpm expo install …` ou `pnpm add …`) e a pessoa roda.
 - **Windows:** pare o Metro antes de instalar pacote. Com ele rodando, o pnpm falha com "Acesso
   negado" ou "concurrent package import did not settle".
+- **Web só para desenvolver** (Miguel, 16/12/2026): o `pnpm web` abre a variante de
+  desenvolvimento no navegador, para testar e programar com a recarga na hora. Não é a web do
+  aluno, que continua sendo o foca-app (PWA): nada de `expo export --platform web` nem de publicar.
+  Peça que usa módulo sem suporte na web ganha uma versão `X.web.ts` ao lado, com a mesma
+  assinatura (`docs/estrutura.md`, seção 9.6). O que só o celular faz (rotação da tela, folha de
+  compartilhar, câmera) se confere no celular.
 - **Memória:** regra que vale para sempre entra aqui; o registro da rodada, em `docs/memoria/`.
 
 ## Onde está o histórico

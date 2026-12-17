@@ -16,7 +16,7 @@ export default function TabsLayout() {
 
   return (
     <Tabs>
-      <TabSlot />
+      <TabSlot style={styles.conteudo} />
       <TabList
         style={[
           styles.barra,
@@ -60,6 +60,12 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
+  // O TabSlot vem sem poder encolher (flexShrink 0). No celular não faz diferença, porque a
+  // rolagem da tela não empurra a altura dele; no navegador (pnpm web), a área da aba crescia até
+  // a altura do conteúdo e empurrava a barra para fora da tela.
+  conteudo: {
+    flexShrink: 1,
+  },
   barra: {
     flexDirection: 'row',
     alignItems: 'center',

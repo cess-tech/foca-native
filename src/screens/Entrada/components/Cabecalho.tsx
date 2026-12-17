@@ -23,7 +23,7 @@ export function Cabecalho({ marca, titulo, destaque }: CabecalhoProps) {
   const lado = Math.round(width * 0.62);
 
   return (
-    <View style={[styles.cena, { height: altura }]} accessibilityRole="header">
+    <View style={[styles.cena, { height: altura }]}>
       <Image
         source={require('@/assets/images/entrada/fundo-azul.webp')}
         style={StyleSheet.absoluteFill}
@@ -34,9 +34,12 @@ export function Cabecalho({ marca, titulo, destaque }: CabecalhoProps) {
         <Text variant="label" color="cta" style={styles.marca}>
           {marca}
         </Text>
+        {/* Um cabeçalho só: o título já é anunciado como cabeçalho (variante display), e o
+            pedaço colorido faz parte dele, sem papel próprio. Cabeçalho dentro de cabeçalho é
+            HTML inválido no navegador (h1 dentro de h1). */}
         <Text variant="display" color="onPrimary" style={styles.titulo}>
           {titulo}
-          <Text variant="display" color="cta">
+          <Text variant="display" color="cta" accessibilityRole="none">
             {destaque}
           </Text>
         </Text>

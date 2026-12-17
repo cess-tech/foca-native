@@ -46,12 +46,17 @@ describe('createAppConfig', () => {
     expect(new Set(ids).size).toBe(APP_VARIANTS.length);
   });
 
+  it('só a variante de desenvolvimento abre no navegador', () => {
+    expect(createAppConfig('development').platforms).toEqual(['ios', 'android', 'web']);
+    expect(createAppConfig('preview').platforms).toEqual(['ios', 'android']);
+    expect(createAppConfig('production').platforms).toEqual(['ios', 'android']);
+  });
+
   it.each(APP_VARIANTS)(
-    '%s: só iOS e Android, tema claro, rotas tipadas e React Compiler',
+    '%s: tema claro, rotas tipadas, React Compiler e a web sem configuração própria',
     (variant) => {
       const config = createAppConfig(variant);
 
-      expect(config.platforms).toEqual(['ios', 'android']);
       expect(config.userInterfaceStyle).toBe('light');
       expect(config.experiments).toMatchObject({ typedRoutes: true, reactCompiler: true });
       expect(config).not.toHaveProperty('web');

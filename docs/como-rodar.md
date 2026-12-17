@@ -86,6 +86,36 @@ novo não perde nada. Mudança só em JavaScript ou TypeScript aparece sozinha n
 
 **Expo Go:** não foi testado com este projeto. Use o build de desenvolvimento.
 
+### No navegador (só para desenvolver)
+
+Para testar e programar sem o celular, o app também abre no navegador do computador, com a mesma
+recarga na hora: salvou o arquivo, a tela muda. Não precisa de build nem de cabo.
+
+```bash
+pnpm web
+```
+
+O Metro sobe e abre o app em `http://localhost:8081`. Com o Metro já de pé (`pnpm start`), dá no
+mesmo apertar `w` no terminal ou abrir esse endereço. O app fala com o mesmo foca-dev do
+`.env.local`. Para ver como no celular, use o modo de aparelho do navegador (F12 e depois
+Ctrl+Shift+M).
+
+**Não é a web do aluno.** A web do aluno continua sendo o foca-app (PWA). Esta existe só na
+variante de desenvolvimento: nada de `expo export --platform web` nem de publicar.
+
+**O que é diferente no navegador:**
+
+- os sheets (compra, congresso, curso sem turma) abrem como página inteira, e não por cima da tela;
+- a tela cheia do player não gira para paisagem;
+- o PDF e a imagem do certificado vão para a pasta de downloads, sem a folha de compartilhar;
+- a imagem do certificado depende de a Edge `certificado-imagem` aceitar o endereço
+  `localhost` (CORS); se ela recusar, aparece o erro na tela;
+- a câmera e a galeria do perfil viram o seletor de arquivos do navegador;
+- os e-mails de confirmação e de nova senha continuam abrindo o app do celular (`foca-dev://`).
+
+Por isso, o que depende do aparelho (girar a tela, compartilhar, câmera, notificações) se confere
+no celular antes de dar a tarefa por pronta.
+
 ## 4. Comandos
 
 | Comando | O que faz |
@@ -93,6 +123,7 @@ novo não perde nada. Mudança só em JavaScript ou TypeScript aparece sozinha n
 | `pnpm start` | Sobe o Metro |
 | `pnpm start --localhost` | Sobe o Metro só para o próprio PC (celular pelo cabo; ver abaixo) |
 | `pnpm android` | Build de desenvolvimento, instala e abre no Android |
+| `pnpm web` | O app no navegador do computador, só para desenvolver (ver acima) |
 | `pnpm check` | Lint + tipos + testes + teste do gatilho da memória. Rode antes de commitar |
 | `pnpm lint` / `pnpm lint:fix` | ESLint (com as regras do padrão) / corrige o que der |
 | `pnpm typecheck` | Checagem de tipos do TypeScript |
@@ -158,6 +189,14 @@ O celular não alcança o Metro pelo Wi-Fi. Duas saídas:
 2. **Pelo Wi-Fi:** o PC e o celular precisam estar na mesma rede, e o Firewall do Windows precisa
    deixar o Node.js receber conexões na rede privada (Segurança do Windows > Firewall e proteção de
    rede > Permitir um aplicativo pelo firewall > Node.js, marcado em "Privada").
+   - **Mesma rede é o mesmo nome de Wi-Fi nos dois.** Redes diferentes podem usar os mesmos
+     endereços (192.168.1.x), e aí o celular acha outro aparelho no endereço do PC: "Connection
+     refused" ou "Host unreachable". Foi o caso de 16/12/2026: o PC no Wi-Fi "Anderson" e o celular
+     no "CESSETEMBRO 5G", cada um com o seu roteador.
+   - Suba o Metro sem o `--localhost` (`pnpm start`), que com ele só o próprio PC alcança o Metro.
+   - Para conferir com o celular no cabo: `adb shell ip neigh show <IP do PC>` mostra o endereço
+     físico (MAC) que o celular acha naquele IP. Ele tem de ser o do Wi-Fi do PC (`getmac /v` ou
+     `netsh wlan show interfaces`, "Endereço físico").
 
 ### Emulador num PC de 8 GB
 

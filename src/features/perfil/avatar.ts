@@ -1,9 +1,10 @@
-import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 
 import { AppError, toAppError } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
+
+import { lerBytes } from './bytes';
 
 // Foto de perfil: o mesmo armazenamento e as mesmas regras do foca-app e do foca-mobile.
 // - Bucket privado avatares, arquivo <uid>/avatar.jpg (a regra do Storage só deixa gravar na
@@ -63,7 +64,7 @@ export async function trocarFotoPerfil(
   contexto.resize({ width: destino, height: destino });
   const imagem = await contexto.renderAsync();
   const salva = await imagem.saveAsync({ compress: QUALIDADE, format: SaveFormat.JPEG });
-  const corpo = await new File(salva.uri).arrayBuffer();
+  const corpo = await lerBytes(salva.uri);
 
   const caminho = `${usuarioId}/avatar.jpg`;
   const envio = await supabase.storage

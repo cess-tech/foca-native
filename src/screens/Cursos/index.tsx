@@ -149,7 +149,15 @@ function Secoes({ itens, busca, usuarioId }: SecoesProps) {
             data={compras}
             keyExtractor={(item) => `${item.tipo}-${item.id}`}
             renderItem={(item) => (
-              <CursoCompraCard item={item} testID={`cursos-minha-${item.id}`} />
+              <CursoCompraCard
+                item={item}
+                onPress={
+                  item.tipo === 'curso' || item.tipo === 'congresso'
+                    ? () => router.push({ pathname: '/curso/[id]', params: { id: item.id } })
+                    : undefined
+                }
+                testID={`cursos-minha-${item.id}`}
+              />
             )}
           />
         </View>
@@ -183,6 +191,7 @@ function Secoes({ itens, busca, usuarioId }: SecoesProps) {
             item={item}
             destaque="no_ar"
             width={220}
+            onPress={abrir(item)}
             testID={`cursos-gratuito-${item.id}`}
           />
         )}
@@ -305,10 +314,10 @@ const styles = StyleSheet.create({
 });
 
 // O que abre ao tocar num cartão da aba Cursos: a feature diz o destino, a tela navega (feature não
-// conhece rota). Igual ao da Início; some quando a tela do curso chegar (Etapa 5).
+// conhece rota). Igual ao da Início (uma tela não importa de outra).
 function useAbrirCartao() {
   const router = useRouter();
-  return (item: ItemCatalogo): (() => void) | undefined => {
+  return (item: ItemCatalogo): (() => void) => {
     const destino = destinoDoCartao(item);
     if (destino === 'congresso') {
       return () => router.push({ pathname: '/congresso/[id]', params: { id: item.id } });
@@ -316,6 +325,6 @@ function useAbrirCartao() {
     if (destino === 'sem_turma') {
       return () => router.push({ pathname: '/curso-sem-turma/[id]', params: { id: item.id } });
     }
-    return undefined;
+    return () => router.push({ pathname: '/curso/[id]', params: { id: item.id } });
   };
 }

@@ -22,7 +22,8 @@
     "congressoDias_other": "Congresso · {{count}} dias",
     "foraDoFocaflix": "Fora do FocaFlix",
     "trancado": "Trancado",
-    "posicao": "{{posicao}}º lugar"
+    "posicao": "{{posicao}}º lugar",
+    "continuarAula": "Continuar aula →"
   },
   "inicio": {
     "gratuitos": "Gratuitos desta semana",

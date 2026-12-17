@@ -41,15 +41,15 @@ import { spacing } from '@/theme';
 import { Cabecalho } from './components/Cabecalho';
 import { MaisCursos } from './components/MaisCursos';
 import { ResultadosBusca } from './components/ResultadosBusca';
-import { useAbrirCartao } from './useAbrirCartao';
+import { useAbrirCartao, useAbrirMeuConteudo } from './useAbrirCartao';
 
 // O respiro antes de perguntar pelo pop-up do FocaFlix: a Início aparece primeiro (como no PWA).
 const ESPERA_POPUP_MS = 1500;
 
 // A aba Início (design 3): a busca, a oferta do FocaFlix e as fileiras do catálogo, na ordem do
 // design. Seção sem dado ou sem porta no servidor fica oculta (docs/pendencias-servidor.md: o
-// cartão do tempo da semana, o "Avisar" das estreias e as Novidades). Por enquanto os cartões
-// não abrem a tela do curso (Etapa 5): só os sheets do congresso e do curso sem turma.
+// cartão do tempo da semana, o "Avisar" das estreias e as Novidades). O cartão abre a tela do
+// curso, ou o sheet de compra quando o conteúdo está trancado.
 export function InicioScreen() {
   const { t } = useTranslation(['catalogo']);
   const insets = useSafeAreaInsets();
@@ -139,6 +139,7 @@ function Secoes({ itens, usuarioId }: SecoesProps) {
   const { t } = useTranslation(['catalogo']);
   const router = useRouter();
   const abrir = useAbrirCartao();
+  const abrirMeu = useAbrirMeuConteudo();
   const oferta = useOfertaFocaflixQuery(usuarioId);
   const planos = usePlanosLojaQuery();
   const minhas = useMinhasComprasQuery(usuarioId);
@@ -179,6 +180,7 @@ function Secoes({ itens, usuarioId }: SecoesProps) {
             item={item}
             destaque="no_ar"
             width={240}
+            onPress={abrir(item)}
             testID={`inicio-gratuito-${item.id}`}
           />
         )}
@@ -189,7 +191,12 @@ function Secoes({ itens, usuarioId }: SecoesProps) {
         itens={proximas}
         testID="inicio-estreias"
         render={(item) => (
-          <CursoPoster item={item} destaque="estreia" testID={`inicio-estreia-${item.id}`} />
+          <CursoPoster
+            item={item}
+            destaque="estreia"
+            onPress={abrir(item)}
+            testID={`inicio-estreia-${item.id}`}
+          />
         )}
       />
 
@@ -201,7 +208,12 @@ function Secoes({ itens, usuarioId }: SecoesProps) {
         chave={(item) => `${item.tipo}-${item.id}`}
         testID="inicio-minhas"
         render={(item, indice) => (
-          <MeuConteudoPoster item={item} indice={indice} testID={`inicio-minha-${item.id}`} />
+          <MeuConteudoPoster
+            item={item}
+            indice={indice}
+            onPress={abrirMeu(item)}
+            testID={`inicio-minha-${item.id}`}
+          />
         )}
       />
 
@@ -265,7 +277,12 @@ function Secoes({ itens, usuarioId }: SecoesProps) {
         itens={maisAssistidos}
         testID="inicio-top10"
         render={(item, indice) => (
-          <Top10Item item={item} posicao={indice + 1} testID={`inicio-top-${item.id}`} />
+          <Top10Item
+            item={item}
+            posicao={indice + 1}
+            onPress={abrir(item)}
+            testID={`inicio-top-${item.id}`}
+          />
         )}
       />
 
